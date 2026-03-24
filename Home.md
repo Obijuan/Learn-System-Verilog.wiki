@@ -23,7 +23,7 @@ obijuan@JANEL:~$ source $HOME/venv/apio/bin/activate
 (apio) obijuan@JANEL:~$
 ```
 
-Lo instalamos con el comando `pip install apio`
+Lo instalamos con el comando `pip install apio`. La última versión es la `1.3.0`
 
 ```bash
 (apio) obijuan@JANEL:~$ pip install apio
