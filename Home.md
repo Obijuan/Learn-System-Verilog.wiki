@@ -36,3 +36,60 @@ Apio CLI version 1.3.0 (generic-pypi-2026-02-25)
 (apio) obijuan@JANEL:~$
 ```
 
+Entramos en el directorio `Develop/apio-test` y bajamos el ejemplo `alhambra-ii/ledon`:
+
+```bash
+(apio) obijuan@JANEL:~$ cd Develop/apio-test/
+(apio) obijuan@JANEL:~/Develop/apio-test$ mkdir ledon
+(apio) obijuan@JANEL:~/Develop/apio-test$ cd ledon/
+(apio) obijuan@JANEL:~/Develop/apio-test/ledon$ apio examples fetch alhambra-ii/ledon
+Copying alhambra-ii/ledon example files.
+Example 'alhambra-ii/ledon' fetched successfully.
+(apio) obijuan@JANEL:~/Develop/apio-test/ledon$ ls
+apio.ini  ledon_tb.gtkw  ledon_tb.v  ledon.v  pinout.pcf
+(apio) obijuan@JANEL:~/Develop/apio-test/ledon$ 
+```
+
+Simamos directamente con `apio sim`, y cargamos en la Alhambra II con `apio upload`
+
+```bash
+(apio) obijuan@JANEL:~/Develop/apio-test/ledon$ apio upload
+Using env default (alhambra-ii)
+Setting shell vars.
+Scanning for a USB device:
+- FILTER [VID=0403, PID=6010, REGEX="^Alhambra II.*"]
+- DEVICE [0403:6010] [1:9] [AlhambraBits] [Alhambra II v1.0A - B09-174] []
+------------------------------------------------------------------------------------------
+yosys -p "synth_ice40 -top leds -json _build/default/hardware.json" -q -DSYNTHESIZE ledon.v
+nextpnr-ice40 --hx8k --package tq144:4k --json _build/default/hardware.json --asc _build/default/hardware.asc --report _build/default/hardware.pnr --pcf pinout.pcf -q
+icepack _build/default/hardware.asc _build/default/hardware.bin
+openFPGALoader --verify -b ice40_generic --vid 0403 --pid 6010 --busdev-num 1:9 _build/default/hardware.bin
+empty
+Cable VID overridden
+Cable PID overridden
+Can't read iSerialNumber field from FTDI: considered as empty string
+Jtag frequency : requested 6.00MHz    -> real 6.00MHz   
+Parse file DONE
+JEDEC ID: 0xef4016
+Detected: Winbond W25Q32 64 sectors size: 32Mb
+00000000 00000000 00000000 00
+start addr: 00000000, end_addr: 00030000
+Erasing: [==================================================] 100.00%
+
+Done
+Writing: [===============                                   ] 29.75%
+Writing: [==================================================] 100.00%
+
+Done
+Verifying write (May take time)
+Reading: [==================================================] 100.00%
+
+Done
+Reset and Wait for CDONE:
+Done
+============================== [SUCCESS] Took 2.80 seconds ===============================
+(apio) obijuan@JANEL:~/Develop/apio-test/ledon$
+```
+
+Listo... ya está todo controlado!
+
