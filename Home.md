@@ -33,5 +33,6 @@ Collecting click==8.2.1 (from apio)
 [...]
 (apio) obijuan@JANEL:~$ apio --version
 Apio CLI version 1.3.0 (generic-pypi-2026-02-25)
+(apio) obijuan@JANEL:~$
 ```
 
