@@ -153,4 +153,25 @@ module ledon_tb;
 endmodule
 ```
 
+El banco de pruebas es similar al de verilog normal. Lo único es que la señal conectada es de tipo `logic` en vez de `wire`
+
+Para simularlo he creado el script `sim.sh`:
+
+```bash
+#!/usr/bin/env bash
+
+iverilog -g2012 -o ledon ledon.sv ledon_tb.sv
+vvp ledon
+```
+
+Para visualizar se usa el script `show.sh`:
+
+```bash
+#!/usr/bin/env bash
+
+gtkwave --rcvar "splash_disable on" ledon_sim.vcd ledon_sim.gtw
+```
+
+Este es el resultado de la simulación:
+
 
