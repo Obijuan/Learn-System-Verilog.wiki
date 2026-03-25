@@ -93,3 +93,6 @@ Done
 
 Listo... ya está todo controlado!
 
+# Miércoles, 25-Marzo-2026
+
+Voy a empezar por la simulación de un hola mundo en system verilog
