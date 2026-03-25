@@ -240,4 +240,11 @@ Se genera el fichero .vcd. Así se ve en el GTKWAVE:
 
 Sigue sin verse el tipo logic... sin embargo desde HADES sí que se ve... tengo que investigarlo, porque debe ser que hay que añadir algún parámetro...
 
+Bueno, parece que medio he dado con la tecla. Hay que usar el volcado .fst:
+
+![](https://github.com/Obijuan/Learn-System-Verilog/blob/main/wiki/log/images/2026-03-25-img03-gtkwave-verilator.png)  
+
+Si nos metemos dentro de UUT, sigue saliendo wire... pero algo es algo
+
+
 
