@@ -211,5 +211,28 @@ No es un impedimento muy gordo, pero sé que el gtkwave sí que puede procesar s
 
 Así que la siguiente misión es poner en marcha verilator y conseguir simuladorlo para ver la señal `logic`
 
+Para simularlo ejecutamos este comando:
 
+```bash
+verilator --binary  --trace ledon_tb.sv ledon.sv
+```
+
+Y la simulación se ejecuta así:
+
+```bash
+./obj_dir/Vledon_tb
+```
+
+Este es el resultado:
+
+```bash
+obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/01-ledon$ ./obj_dir/Vledon_tb 
+Inicio:                    0
+Fin:                 1000
+Valor del LED: 1
+- ledon_tb.sv:29: Verilog $finish
+obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/01-ledon$
+```
+
+Se genera el fichero .vcd. así se ve en el GTKWAVE:
 
