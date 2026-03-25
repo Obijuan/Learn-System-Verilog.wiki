@@ -174,4 +174,42 @@ gtkwave --rcvar "splash_disable on" ledon_sim.vcd ledon_sim.gtw
 
 Este es el resultado de la simulación:
 
+![](https://github.com/Obijuan/Learn-System-Verilog/blob/main/wiki/log/images/2026-03-25-img01-gtkwave.png)  
+
+Nos fijamos que las señales salen de tipo `wire`. Es decir, de verilog. Si bien icarus verilog puede simular system verilog, en el .vcd no se generan señales de tipo `logic`
+
+Este es el fichero `ledon_sim.vcd`:
+
+```
+$date
+        Wed Mar 25 13:01:11 2026
+$end
+$version
+        Icarus Verilog
+$end
+$timescale
+        1us
+$end
+$scope module ledon_tb $end
+$var wire 1 ! led $end
+$scope module UUT $end
+$var wire 1 ! led0 $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+1!
+$end
+#1000
+```
+
+No es un impedimento muy gordo, pero sé que el gtkwave sí que puede procesar señales de system verilog porque las veo en el curso de HADES-V. Claro, que el simulador que se utiliza es **verilator**
+
+Así que la siguiente misión es poner en marcha verilator y conseguir simuladorlo para ver la señal `logic`
+
+
 
