@@ -96,3 +96,20 @@ Listo... ya está todo controlado!
 # Miércoles, 25-Marzo-2026
 
 Voy a empezar por la simulación de un hola mundo en system verilog
+
+Este es el hola mundo en system verilog:
+
+```systemverilog
+//-- Modulo ledon.sv
+//-- Encender el LED0
+
+module ledon(
+    output logic led0
+);
+
+assign led0 = 1;
+
+endmodule
+```
+
+
