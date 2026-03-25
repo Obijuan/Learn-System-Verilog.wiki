@@ -234,5 +234,10 @@ Valor del LED: 1
 obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/01-ledon$
 ```
 
-Se genera el fichero .vcd. así se ve en el GTKWAVE:
+Se genera el fichero .vcd. Así se ve en el GTKWAVE:
+
+![](https://github.com/Obijuan/Learn-System-Verilog/blob/main/wiki/log/images/2026-03-25-img02-gtkwave-verilator.png)  
+
+Sigue sin verse el tipo logic... sin embargo desde HADES sí que se ve... tengo que investigarlo, porque debe ser que hay que añadir algún parámetro...
+
 
