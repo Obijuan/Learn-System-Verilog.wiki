@@ -246,5 +246,7 @@ Bueno, parece que medio he dado con la tecla. Hay que usar el volcado .fst:
 
 Si nos metemos dentro de UUT, sigue saliendo wire... pero algo es algo
 
+# Jueves, 25-Marzo-2026
 
+Voy probar este hola mundo verilog dentro del proyecto HADES, a ver si consigo simular, y ver qué sale
 
