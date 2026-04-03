@@ -342,6 +342,8 @@ Done
 
 Lo siguiente que voy a probar es la memoria ROM de JADES-V, primero sin el wishbone y luego con él... aunque a lo mejor empiezo primero haciendo un LED como periférico wishbone... voy a ver el código y luego veremos...
 
+Sí, voy a empezar por los periféricos. Primero por los LEDs. La placa basys3 tiene 16 LEDs. En la alhambra tenemos también 16, contando con los de la placa AP-LED8. Así que la idea es adaptar este periférico a la alhambra, primero sin wishbone
+
 
 
 
