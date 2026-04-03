@@ -251,5 +251,92 @@ Si nos metemos dentro de UUT, sigue saliendo wire... pero algo es algo
 Voy probar este hola mundo verilog dentro del proyecto HADES, a ver si consigo simular, y ver qué sale
 OK... Las entradas y las salidas de los módulos las pone siempre como wire... puedo vivir con eso
 
+# Viernes, 3-Abril-2026
 
+El ejemplo del LED ya está listo. Recopilo las instrucciones aquí:
+
+* Las simulaciones las hacemos con scripts shells, mientras que la síntesis es con apio
+
+1. Entramos en el entorno virtual ```source $HOME/venv/apio/bin/activate```
+
+```bash
+obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/01-ledon$ source $HOME/venv/apio/bin/activate
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/01-ledon$
+```
+
+2. Simulamos con ```./sim.sh```
+```bash
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/01-ledon$ ./sim.sh 
+make: Entering directory '/home/obijuan/Develop/Learn-System-Verilog/wiki/log/examples/01-ledon/obj_dir'
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -DVM_TRACE_FST=1 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated.o /usr/share/verilator/include/verilated.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -DVM_TRACE_FST=1 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_fst_c.o /usr/share/verilator/include/verilated_fst_c.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -DVM_TRACE_FST=1 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_timing.o /usr/share/verilator/include/verilated_timing.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -DVM_TRACE_FST=1 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_threads.o /usr/share/verilator/include/verilated_threads.cpp
+/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vledon_tb.cpp Vledon_tb___024root__DepSet_h40fc982c__0.cpp Vledon_tb___024root__DepSet_h534104c2__0.cpp Vledon_tb__main.cpp Vledon_tb__Trace__0.cpp Vledon_tb___024root__Slow.cpp Vledon_tb___024root__DepSet_h534104c2__0__Slow.cpp Vledon_tb__Syms.cpp Vledon_tb__Trace__0__Slow.cpp Vledon_tb__TraceDecls__0__Slow.cpp > Vledon_tb__ALL.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -DVM_TRACE_FST=1 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -c -o Vledon_tb__ALL.o Vledon_tb__ALL.cpp
+echo "" > Vledon_tb__ALL.verilator_deplist.tmp
+Archive ar -rcs Vledon_tb__ALL.a Vledon_tb__ALL.o
+g++     verilated.o verilated_fst_c.o verilated_timing.o verilated_threads.o Vledon_tb__ALL.a   -lz  -pthread -lpthread -latomic   -o Vledon_tb
+rm Vledon_tb__ALL.verilator_deplist.tmp
+make: Leaving directory '/home/obijuan/Develop/Learn-System-Verilog/wiki/log/examples/01-ledon/obj_dir'
+Inicio:                    0
+Fin:           1000000000
+Valor del LED: 1
+- ledon_tb.sv:29: Verilog $finish
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/01-ledon$
+```
+
+3. Se muestra la simulación con ```./show.sh```
+
+```bash
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/01-ledon$ ./show.sh 
+
+GTKWave Analyzer v3.3.116 (w)1999-2023 BSI
+
+RCVAR   | 'splash_disable on' FOUND
+FSTLOAD | Processing 2 facs.
+FSTLOAD | Built 1 signal and 1 alias.
+FSTLOAD | Building facility hierarchy tree.
+FSTLOAD | Sorting facility hierarchy tree.
+```
+
+4. Limpiamos con ```./clean.sh```
+
+5. Se sintetiza y carga en la placa con: ```apio upload```
+
+```bash
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/01-ledon$ apio upload
+Using env default (alhambra-ii)
+Setting shell vars.
+Scanning for a USB device:
+- FILTER [VID=0403, PID=6010, REGEX="^Alhambra II.*"]
+- DEVICE [0403:6010] [1:6] [AlhambraBits] [Alhambra II v1.0A - B09-174] []
+------------------------------------------------------------------------------------------------------------
+openFPGALoader --verify -b ice40_generic --vid 0403 --pid 6010 --busdev-num 1:6 _build/default/hardware.bin
+empty
+Cable VID overridden
+Cable PID overridden
+Can't read iSerialNumber field from FTDI: considered as empty string
+Jtag frequency : requested 6.00MHz    -> real 6.00MHz   
+Parse file DONE
+JEDEC ID: 0xef4016
+Detected: Winbond W25Q32 64 sectors size: 32Mb
+00000000 00000000 00000000 00
+start addr: 00000000, end_addr: 00030000
+Erasing: [==================================================] 100.00%
+
+Done
+Writing: [=================                                 ] 33.54%
+Writing: [==================================================] 100.00%
+
+Done
+Verifying write (May take time)
+Reading: [==================================================] 100.00%
+
+Done
+Reset and Wait for CDONE:
+Done
+======================================= [SUCCESS] Took 2.40 seconds ========================================
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/01-ledon$
+```
 
