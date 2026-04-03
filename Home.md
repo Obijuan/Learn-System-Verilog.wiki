@@ -304,7 +304,7 @@ FSTLOAD | Sorting facility hierarchy tree.
 
 5. Se sintetiza y carga en la placa con: ```apio upload```
 
-```
+```bash
 (apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/01-ledon$ apio upload
 Using env default (alhambra-ii)
 Setting shell vars.
@@ -340,6 +340,8 @@ Done
 (apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/01-ledon$
 ```
 
-Lo siguiente que voy a probar es la memoria ROM de JADES-V, primero sin el wishbone
+Lo siguiente que voy a probar es la memoria ROM de JADES-V, primero sin el wishbone y luego con él... aunque a lo mejor empiezo primero haciendo un LED como periférico wishbone... voy a ver el código y luego veremos...
+
+
 
 
