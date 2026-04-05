@@ -453,3 +453,8 @@ Done
 (apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/02-leds-port$
 ```
 
+En los LEDs verdes vemos la secuencia alternada de LEDs: `01010101`
+
+![](https://github.com/Obijuan/Learn-System-Verilog/blob/main/wiki/log/images/2026-04-05-img01-alhambra-ii.png)  
+
+
