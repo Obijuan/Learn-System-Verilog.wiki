@@ -346,5 +346,110 @@ Sí, voy a empezar por los periféricos. Primero por los LEDs. La placa basys3 t
 
 # Domingo, 5-Abril-2026
 
+Ahora vamos a encender LEDs utilizando un registro
 
+* **Fichero**: leds_port.sv
+
+```systemverilog
+//-- Modulo leds_port.sv
+//-- Puerto de salida de 8 leds
+
+module leds_port(
+    input logic clk,
+    input logic rst,
+
+    input logic [7:0] data_in,
+    input logic wen,
+
+    output logic [7:0] led
+);
+
+    //-- Registro para almacenar el valor de los leds
+    always_ff @(posedge clk) begin
+        if (rst) begin
+            led <= 8'b0;
+        end else if (wen) begin
+            led <= data_in;
+        end
+    end
+
+endmodule
+```
+
+Este es el **top** para probar el registro. Simplemente se coloca un valor a la entrada, para que se capture y se muestre en los LEDs
+
+```systemverilog
+module top(
+    input logic CLK,
+    input logic SW1,
+
+    output logic LED7,
+    output logic LED6,
+    output logic LED5,
+    output logic LED4,
+    output logic LED3,
+    output logic LED2,
+    output logic LED1,
+    output logic LED0
+);
+
+logic [7:0] led;
+
+assign {LED7, LED6, LED5, LED4, 
+        LED3, LED2, LED1, LED0} = led[7:0];
+
+leds_port u1(
+    .clk(CLK),
+    .rst(SW1),
+
+    .data_in(8'b10101010),
+    .wen(1'b1),
+
+    .led(led)
+);
+
+
+endmodule
+```
+
+Se sintetiza y se carga con `apio upload`
+
+```bash
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/02-leds-port$ apio upload
+Using env default (alhambra-ii)
+Setting shell vars.
+Scanning for a USB device:
+- FILTER [VID=0403, PID=6010, REGEX="^Alhambra II.*"]
+- DEVICE [0403:6010] [1:12] [AlhambraBits] [Alhambra II v1.0A - B09-174] []
+--------------------------------------------------------------------------------
+yosys -p "synth_ice40 -top top -json _build/default/hardware.json" -q -DSYNTHESIZE leds_port.sv top.sv
+nextpnr-ice40 --hx8k --package tq144:4k --json _build/default/hardware.json --asc _build/default/hardware.asc --report _build/default/hardware.pnr --pcf pinout.pcf -q
+icepack _build/default/hardware.asc _build/default/hardware.bin
+openFPGALoader --verify -b ice40_generic --vid 0403 --pid 6010 --busdev-num 1:12 _build/default/hardware.bin
+empty
+Cable VID overridden
+Cable PID overridden
+Can't read iSerialNumber field from FTDI: considered as empty string
+Jtag frequency : requested 6.00MHz    -> real 6.00MHz   
+Parse file DONE
+JEDEC ID: 0xef4016
+Detected: Winbond W25Q32 64 sectors size: 32Mb
+00000000 00000000 00000000 00
+start addr: 00000000, end_addr: 00030000
+Erasing: [==================================================] 100.00%
+
+Done
+Writing: [================                                  ] 31.83%
+Writing: [==================================================] 100.00%
+
+Done
+Verifying write (May take time)
+Reading: [==================================================] 100.00%
+
+Done
+Reset and Wait for CDONE:
+Done
+========================= [SUCCESS] Took 2.71 seconds ==========================
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/02-leds-port$
+```
 
