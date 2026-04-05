@@ -457,4 +457,36 @@ En los LEDs verdes vemos la secuencia alternada de LEDs: `01010101`
 
 ![](https://github.com/Obijuan/Learn-System-Verilog/blob/main/wiki/log/images/2026-04-05-img01-alhambra-ii.png)  
 
+La simulación se realiza con el comando `./sim.sh && ./show.sh`
+
+```bash
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/02-leds-port$ ./sim.sh && ./show.sh 
+make: Entering directory '/home/obijuan/Develop/Learn-System-Verilog/wiki/log/examples/02-leds-port/obj_dir'
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -DVM_TRACE_FST=1 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated.o /usr/share/verilator/include/verilated.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -DVM_TRACE_FST=1 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_fst_c.o /usr/share/verilator/include/verilated_fst_c.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -DVM_TRACE_FST=1 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_timing.o /usr/share/verilator/include/verilated_timing.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -DVM_TRACE_FST=1 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_threads.o /usr/share/verilator/include/verilated_threads.cpp
+/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include VTB.cpp VTB___024root__DepSet_hcffdaf63__0.cpp VTB___024root__DepSet_h6ccf83aa__0.cpp VTB__main.cpp VTB__Trace__0.cpp VTB___024root__Slow.cpp VTB___024root__DepSet_h6ccf83aa__0__Slow.cpp VTB__Syms.cpp VTB__Trace__0__Slow.cpp VTB__TraceDecls__0__Slow.cpp > VTB__ALL.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -DVM_TRACE_FST=1 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -c -o VTB__ALL.o VTB__ALL.cpp
+echo "" > VTB__ALL.verilator_deplist.tmp
+Archive ar -rcs VTB__ALL.a VTB__ALL.o
+g++     verilated.o verilated_fst_c.o verilated_timing.o verilated_threads.o VTB__ALL.a   -lz  -pthread -lpthread -latomic   -o VTB
+rm VTB__ALL.verilator_deplist.tmp
+make: Leaving directory '/home/obijuan/Develop/Learn-System-Verilog/wiki/log/examples/02-leds-port/obj_dir'
+Inicio:                    0
+Fin:               583324
+Valor de los LEDs: 01010101
+- leds_port_tb.sv:77: Verilog $finish
+
+GTKWave Analyzer v3.3.116 (w)1999-2023 BSI
+
+RCVAR   | 'splash_disable on' FOUND
+FSTLOAD | Processing 13 facs.
+FSTLOAD | Built 8 signals and 5 aliases.
+FSTLOAD | Building facility hierarchy tree.
+FSTLOAD | Sorting facility hierarchy tree.
+```
+Esta es lo que se muestra en el gtkwave:
+
+
 
