@@ -576,3 +576,8 @@ Esta es lo que se muestra en el gtkwave:
 
 ![](https://github.com/Obijuan/Learn-System-Verilog/blob/main/wiki/log/images/2026-04-05-img02-sim.png)  
 
+# Lunes, 6-Abril-2026
+
+Lo siguiente es probar cómo se comporta yosys con system verilog. Quiero probar los interfaces. No tengo claro si la sintesis funciona con ellos o no. Voy a hacer un hola mundo lo más sencillo posible
+
+
