@@ -582,5 +582,105 @@ Lo siguiente es probar cómo se comporta yosys con system verilog. Quiero probar
 
 Primero vamos a hacer que el ejemplo hola mundo funcione perfectamente en simulación, para asegurarme que la sintaxis es correcta. Luego, lo pasamos por yosys a ver qué pasa
 
+## 03-simple-bus
+
+Comenzamos con este ejemplo de simulación de un bus MUY SIMPLE, en el que hay un MASTER y un ESCLAVO. Primero vamos a verlo SOLO EN SIMULACION, y comprobar si podemos ver las señales bien desde el gtkwave
+
+Este es el interfaz: sólo hay dos cables: una para datos: 32-bits. Y otro para validar estos datos. Lo que cambia entre un master y un esclavo es la dirección. El máster usa esta interfaz, pero todas las señales son de salida. El esclavo también usa estas señales, pero son entradas
+
+Este ejemplo hola mundo lo he generado con IA (Gemini) porque todavía no se suficiente system verilog
+
+La intefaz se define así:
+
+* **Fichero**: interfaz.sv
+
+```systemverilog
+interface simple_bus;
+    logic [31:0] data;
+    logic        valid;
+
+    // El Maestro ENVÍA datos y señal de validez
+    modport master (output data, valid);
+
+    // El Esclavo RECIBE datos y señal de validez
+    modport slave  (input  data, valid);
+endinterface
+```
+
+Creamos dos módulos, uno que es el maestro y otro el esclavo, dentro del mismo fichero
+
+* **Fichero**: simple_bus.sv
+
+```systemverilog
+// Módulo Maestro: Pone un valor en el bus
+module master_mod (simple_bus.master bus_if);
+    initial begin
+        #10;
+        bus_if.data  = 32'hDEADBEEF;
+        bus_if.valid = 1'b1;
+    end
+endmodule
+
+// Módulo Esclavo: Solo mira lo que llega
+module slave_mod (simple_bus.slave bus_if);
+    always_comb begin
+        if (bus_if.valid)
+            $display("Esclavo recibió: %h", bus_if.data);
+    end
+endmodule
+```
+Lo interesante es que NO hay que especificar qué pines son de salida y cuáles de entrada. Simplemente se define el puerto bus_if y se indica si es el master o el esclavo. Y listo!
+
+El banco de trabajo instancia estos dos módulos a través de la interfaz definida. Esta interfaz se **instancia** como un elemento de tipo **simple_bus**:
+
+* **Fichero**: simple_bus_tb.sv
+
+```systemverilog
+module TB;
+    // 1. Instanciamos la interfaz "física"
+    simple_bus mi_bus();
+
+    // 2. Conectamos Maestro y Esclavo al mismo bus
+    master_mod u_maestro (.bus_if(mi_bus));
+    slave_mod  u_esclavo (.bus_if(mi_bus));
+
+    initial begin
+        $dumpfile("sim.fst");
+        $dumpvars;
+        #20 $finish;
+    end
+endmodule
+```
+
+Lo simulamos con `./sim.sh`:
+
+```bash
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/03-ledon-interface$ ./sim.sh 
+make: Entering directory '/home/obijuan/Develop/Learn-System-Verilog/wiki/log/examples/03-simple-bus/obj_dir'
+[...]
+[...]
+make: Leaving directory '/home/obijuan/Develop/Learn-System-Verilog/wiki/log/examples/03-simple-bus/obj_dir'
+Esclavo recibió: deadbeef
+Esclavo recibió: deadbeef
+- simple_bus_tb.sv:12: Verilog $finish
+Esclavo recibió: deadbeef
+Esclavo recibió: deadbeef
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/03-ledon-interface$ 
+```
+
+Lo visualizamos con `./show.sh`
+
+![](https://github.com/Obijuan/Learn-System-Verilog/blob/main/wiki/log/images/2026-04-06-img01-sim.png)  
+
+Vemos el TestBench con sus 3 elementos instanciados: La interfaz **mi_bus**, el maestro y el esclavo. Dentro de cada bloque (maestro y esclavo) también vemos que tiene su propio interfaz **bus_if**
+
+También vemos la información que se transmite por ese bus. Inicialmente está a 0 y luego pasa a tener los valores dados
+
+Comprobamos que se trata de un ejemplo que funciona, que es sintácticamente correcto
+
+## 04-simple-bus2
+
+Ahora modificamos este ejemplo para que sea sintetizable. El maestro asigna valores constantes, y el esclavo captura el valor recibido por el bus y lo muestra en los LEDs. La interfaz la modificamos para trabajar con un bus de datos de 8 bits, en vez de 32
+
 
 
