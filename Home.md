@@ -771,5 +771,9 @@ slave_mod  u_esclavo (
 endmodule
 ```
 
+Lo simulamos, y funciona bien. El valor 0xF1 se manda a los LEDs:
+
+![](https://github.com/Obijuan/Learn-System-Verilog/blob/main/wiki/log/images/2026-04-06-img02-sim.png)  
+
 
 
