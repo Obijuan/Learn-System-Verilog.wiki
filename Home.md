@@ -814,5 +814,9 @@ Voy a probar alguno de esos ejemplos, a ver si saco algo en claro
 
 He encontrado un post muy interesante aquí, que hay que leer: https://medium.com/@gerardohuerta1705/my-workflow-for-systemverilog-synthesize-069a110b5885
 
+Para no modificar este ejemplo, voy a crear otro igual, pero en el que meto todo en un único fichero. Este ejemplo está pensado sólo para la síntesis
+
+## 05-simple-bus3
+
 
 
