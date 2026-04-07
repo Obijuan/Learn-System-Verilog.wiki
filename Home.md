@@ -1070,3 +1070,5 @@ En los LEDs se ve el valor correcto
 
 En esta versión retomamos el ejemplo 04-simple-bus2. A ver si conseguimos sintetizarlo utilizando diferentes ficheros
 
+SIIII!  Ya lo tengo. En este ejemplo se puede simular con `sim.sh`, se sintetiza con `synth.sh` y se carga con `upload.sh`
+
