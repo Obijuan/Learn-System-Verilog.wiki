@@ -1001,4 +1001,72 @@ Done
 
 La cuestión ahora es cómo integrarlo en apio, sin tener que utilizar el comando `apio raw`
 
+No encuentro la forma de hacerlo fácil, así que lo meto todo en los scripts `build.sh` y `upload.sh` que son los equivalentes a `apio build` y `apio upload`
+
+* **Fichero**: build.sh
+
+```bash
+#!/usr/bin/env bash
+
+#-- Crear directorio de construccion de apio, si no lo está ya
+mkdir -p _build/default
+
+#-- Sintesis con Yosys
+apio raw -- yosys -m slang -p "read_slang top.sv; \
+synth_ice40 -top top -json _build/default/hardware.json" -q -DSYNTHESIZE
+
+#-- Place and Route con nextpnr
+apio raw -- nextpnr-ice40 --hx8k --package tq144:4k \
+--json _build/default/hardware.json \
+ --asc _build/default/hardware.asc --report _build/default/hardware.pnr \
+ --pcf pinout.pcf -q
+
+apio raw -- icepack _build/default/hardware.asc _build/default/hardware.bin
+```
+
+* **Fichero**: upload.sh
+
+```bash
+#!/usr/bin/env bash
+
+apio raw -- openFPGALoader --verify -b ice40_generic \
+--vid 0403 --pid 6010 --busdev-num 1:5 _build/default/hardware.bin
+```
+
+Este es el volcado completo en la consola:
+
+```bash
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/05-simple-bus3$ ./build.sh 
+Top level design units:
+    top
+
+Build succeeded: 0 errors, 0 warnings
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/05-simple-bus3$ ./upload.sh 
+empty
+Cable VID overridden
+Cable PID overridden
+Can't read iSerialNumber field from FTDI: considered as empty string
+Jtag frequency : requested 6.00MHz    -> real 6.00MHz   
+Parse file DONE
+JEDEC ID: 0xef4016
+Detected: Winbond W25Q32 64 sectors size: 32Mb
+00000000 00000000 00000000 00
+start addr: 00000000, end_addr: 00030000
+Erasing: [==================================================] 100.00%
+Done
+Writing: [==================================================] 100.00%
+Done
+Verifying write (May take time)
+Reading: [==================================================] 100.00%
+Done
+Reset and Wait for CDONE:
+Done
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/05-simple-bus3$
+```
+
+En los LEDs se ve el valor correcto
+
+## 06-simple-bus4
+
+En esta versión retomamos el ejemplo 04-simple-bus2. A ver si conseguimos sintetizarlo utilizando diferentes ficheros
 
