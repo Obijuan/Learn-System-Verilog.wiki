@@ -1074,3 +1074,125 @@ SIIII!  Ya lo tengo. En este ejemplo se puede simular con `sim.sh`, se sintetiza
 
 ## 07-wishbone-led
 
+He utilizado el wishbone_led.sv del HADES-V, modificado ligeramente para trabajar con 8 bits. ¡Y ha funcionado! El código está en el repositorio, no lo reproduzco aquí.
+
+En la simulación envío dos valores, uno a la dirección incorrecta, que genera que se active el error del wishbone, y otro a la dirección correcta. Se simula con `./sim.sh`:
+
+```bash
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/07-wishbone-led$ ./sim.sh 
+make: Entering directory '/home/obijuan/Develop/Learn-System-Verilog/wiki/log/examples/07-wishbone-led/obj_dir'
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -DVM_TRACE_FST=1 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated.o /usr/share/verilator/include/verilated.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -DVM_TRACE_FST=1 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_fst_c.o /usr/share/verilator/include/verilated_fst_c.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -DVM_TRACE_FST=1 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_timing.o /usr/share/verilator/include/verilated_timing.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -DVM_TRACE_FST=1 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_threads.o /usr/share/verilator/include/verilated_threads.cpp
+/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include VTB.cpp VTB___024root__DepSet_hcffdaf63__0.cpp VTB___024root__DepSet_h6ccf83aa__0.cpp VTB_wishbone_interface__DepSet_hfe7cc63c__0.cpp VTB__main.cpp VTB__Trace__0.cpp VTB___024root__Slow.cpp VTB___024root__DepSet_h6ccf83aa__0__Slow.cpp VTB_wishbone_interface__Slow.cpp VTB_wishbone_interface__DepSet_hfe7cc63c__0__Slow.cpp VTB__Syms.cpp VTB__Trace__0__Slow.cpp VTB__TraceDecls__0__Slow.cpp > VTB__ALL.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -DVM_TRACE_FST=1 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -c -o VTB__ALL.o VTB__ALL.cpp
+echo "" > VTB__ALL.verilator_deplist.tmp
+Archive ar -rcs VTB__ALL.a VTB__ALL.o
+g++     verilated.o verilated_fst_c.o verilated_timing.o verilated_threads.o VTB__ALL.a   -lz  -pthread -lpthread -latomic   -o VTB
+rm VTB__ALL.verilator_deplist.tmp
+make: Leaving directory '/home/obijuan/Develop/Learn-System-Verilog/wiki/log/examples/07-wishbone-led/obj_dir'
+Inicio:                    0
+Fin:               583324
+- wishbone_leds_tb.sv:81: Verilog $finish
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/07-wishbone-led$
+```
+
+Este es el resultado:
+
+![](https://github.com/Obijuan/Learn-System-Verilog/blob/main/wiki/log/images/2026-04-07-img01-sim.png)  
+
+El circuito top que se sintetiza es este:
+
+```systemverilog
+module top(
+    input logic CLK,
+    input logic SW1,
+    input logic SW2,
+
+    output logic LED7,
+    output logic LED6,
+    output logic LED5,
+    output logic LED4,
+    output logic LED3,
+    output logic LED2,
+    output logic LED1,
+    output logic LED0
+);
+
+logic [7:0] led;
+
+assign {LED7, LED6, LED5, LED4, 
+        LED3, LED2, LED1, LED0} = led[7:0];
+
+//-- Instanciar interfaz
+wishbone_interface wb_if();
+
+//-- Instanciar los LEDs
+wishbone_leds #(
+    .ADDRESS(32'h0008_0000),
+    .SIZE(1)
+) u_wishbone_leds (
+    .clk(CLK),
+    .rst(SW1), 
+    .leds(led),
+    .wishbone(wb_if)
+);
+
+//-- Escribir un valor en los LEDs
+assign wb_if.adr = 32'h0008_0000;
+assign wb_if.cyc = 1;
+assign wb_if.we  = 1;
+assign wb_if.sel = 4'b0001;
+//assign wb_if.dat_mosi = 32'h0000_00F3;
+assign wb_if.stb = 1;
+
+always_comb begin : blockName
+    if (SW2)
+        wb_if.dat_mosi = 32'h0000_00AA;
+    else 
+        wb_if.dat_mosi = 32'h0000_0055;
+end
+
+endmodule
+```
+
+Pulsando el botón `SW2` cambiamos el valor a escribir en el LED. Se sintetiza con `./build.sh`
+
+```bash
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/07-wishbone-led$ ./build.sh 
+Top level design units:
+    top
+
+Build succeeded: 0 errors, 0 warnings
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/07-wishbone-led$
+```
+
+Lo cargamos con `./upload.sh`:
+
+```bash
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/07-wishbone-led$ ./upload.sh 
+empty
+Cable VID overridden
+Cable PID overridden
+Can't read iSerialNumber field from FTDI: considered as empty string
+Jtag frequency : requested 6.00MHz    -> real 6.00MHz   
+Parse file DONE
+JEDEC ID: 0xef4016
+Detected: Winbond W25Q32 64 sectors size: 32Mb
+00000000 00000000 00000000 00
+start addr: 00000000, end_addr: 00030000
+Erasing: [==================================================] 100.00%
+Done
+Writing: [==================================================] 100.00%
+Done
+Verifying write (May take time)
+Reading: [==================================================] 100.00%
+Done
+Reset and Wait for CDONE:
+Done
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/07-wishbone-led$
+```
+
+Funciona perfectamente sin dar ningún warning!!! VAAAAAMOS!!
+
