@@ -920,3 +920,47 @@ icepack _build/default/hardware.asc _build/default/hardware.bin
 (apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/05-simple-bus3$ 
 ```
 
+La carga funciona, pero yo creo que de pura casualidad. Lo pongo aquí como referencia para tener a mano todos los comandos usados:
+
+```bash
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/05-simple-bus3$ apio upload
+Using env default (alhambra-ii)
+Setting shell vars.
+Scanning for a USB device:
+- FILTER [VID=0403, PID=6010, REGEX="^Alhambra II.*"]
+- DEVICE [0403:6010] [1:5] [AlhambraBits] [Alhambra II v1.0A - B09-174] []
+--------------------------------------------------------------------------------------------------
+yosys -p "synth_ice40 -top top -json _build/default/hardware.json" -q -DSYNTHESIZE top.sv
+top.sv:75: Warning: Identifier `\bus_if.valid' is implicitly declared.
+top.sv:76: Warning: Identifier `\bus_if.data' is implicitly declared.
+Warning: Could not find interface instance for `mi_bus' in `top'
+nextpnr-ice40 --hx8k --package tq144:4k --json _build/default/hardware.json --asc _build/default/hardware.asc --report _build/default/hardware.pnr --pcf pinout.pcf -q
+icepack _build/default/hardware.asc _build/default/hardware.bin
+openFPGALoader --verify -b ice40_generic --vid 0403 --pid 6010 --busdev-num 1:5 _build/default/hardware.bin
+empty
+Cable VID overridden
+Cable PID overridden
+Can't read iSerialNumber field from FTDI: considered as empty string
+Jtag frequency : requested 6.00MHz    -> real 6.00MHz   
+Parse file DONE
+JEDEC ID: 0xef4016
+Detected: Winbond W25Q32 64 sectors size: 32Mb
+00000000 00000000 00000000 00
+start addr: 00000000, end_addr: 00030000
+Erasing: [==================================================] 100.00%
+
+Done
+Writing: [================                                  ] 30.89%
+Writing: [==================================================] 100.00%
+
+Done
+Verifying write (May take time)
+Reading: [==================================================] 100.00%
+
+Done
+Reset and Wait for CDONE:
+Done
+================================== [SUCCESS] Took 2.63 seconds ===================================
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/05-simple-bus3$
+```
+
