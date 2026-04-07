@@ -812,4 +812,7 @@ En el repositorio de yosys hay ejemplos de interfaces: https://github.com/YosysH
 
 Voy a probar alguno de esos ejemplos, a ver si saco algo en claro
 
+He encontrado un post muy interesante aquí, que hay que leer: https://medium.com/@gerardohuerta1705/my-workflow-for-systemverilog-synthesize-069a110b5885
+
+
 
