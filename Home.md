@@ -1196,3 +1196,7 @@ Done
 
 Funciona perfectamente sin dar ningún warning!!! VAAAAAMOS!!
 
+## 08-wishbone-leds
+
+En este ejemplo vamos a instanciar 2 puertos de LEDs, en las direcciones 0x8000 y 0x8100
+
