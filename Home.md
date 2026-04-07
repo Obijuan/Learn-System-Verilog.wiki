@@ -776,4 +776,25 @@ Lo simulamos, y funciona bien. El valor 0xF1 se manda a los LEDs:
 ![](https://github.com/Obijuan/Learn-System-Verilog/blob/main/wiki/log/images/2026-04-06-img02-sim.png)  
 
 
+# Martes, 7-Abril-2026
+
+Sigo con el ejemplo 04-simple-bus2. Cuando lo sintetizamos, efectivamente en los LEDs se muestra el valor 0xF1, PERO aparecen unos warnings inquietantes... como si realmente no estuviese funcionando las interfaces de system verilog
+
+```bash
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/04-simple-bus2$ apio build
+Using env default (alhambra-ii)
+Setting shell vars.
+---------------------------------------------------------------------------------------------------------------------
+yosys -p "synth_ice40 -top top -json _build/default/hardware.json" -q -DSYNTHESIZE interface.sv simple_bus.sv top.sv
+simple_bus.sv:19: Warning: Identifier `\bus_if.valid' is implicitly declared.
+simple_bus.sv:20: Warning: Identifier `\bus_if.data' is implicitly declared.
+Warning: Could not find interface instance for `mi_bus' in `top'
+nextpnr-ice40 --hx8k --package tq144:4k --json _build/default/hardware.json --asc _build/default/hardware.asc --report _build/default/hardware.pnr --pcf pinout.pcf -q
+icepack _build/default/hardware.asc _build/default/hardware.bin
+============================================ [SUCCESS] Took 0.64 seconds ============================================
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/04-simple-bus2$
+```
+
+Tengo que conseguir solucionarlo.
+
 
