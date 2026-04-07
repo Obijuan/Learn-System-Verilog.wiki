@@ -964,3 +964,41 @@ Done
 (apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/05-simple-bus3$
 ```
 
+Voy a probar a sintetizar utilizando los comandos mencionados en el blog: https://medium.com/@gerardohuerta1705/my-workflow-for-systemverilog-synthesize-069a110b5885
+
+Haciéndolo manualmente funciona, y no salen los warnings:
+
+```bash
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/05-simple-bus3$ apio raw -- yosys -m slang -p "read_slang top.sv; synth_ice40 -top top -json hardware.json" -q -DSYNTHESIZE
+Top level design units:
+    top
+
+Build succeeded: 0 errors, 0 warnings
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/05-simple-bus3$ apio raw -- nextpnr-ice40 --hx8k --package tq144:4k --json hardware.json --asc hardware.asc --report hardware.pnr --pcf pinout.pcf -q
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/05-simple-bus3$ apio raw -- icepack hardware.asc hardware.bin
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/05-simple-bus3$ apio raw -- openFPGALoader --verify -b ice40_generic --vid 0403 --pid 6010 --busdev-num 1:5 hardware.bin
+empty
+Cable VID overridden
+Cable PID overridden
+Can't read iSerialNumber field from FTDI: considered as empty string
+Jtag frequency : requested 6.00MHz    -> real 6.00MHz   
+Parse file DONE
+JEDEC ID: 0xef4016
+Detected: Winbond W25Q32 64 sectors size: 32Mb
+00000000 00000000 00000000 00
+start addr: 00000000, end_addr: 00030000
+Erasing: [==================================================] 100.00%
+Done
+Writing: [==================================================] 100.00%
+Done
+Verifying write (May take time)
+Reading: [==================================================] 100.00%
+Done
+Reset and Wait for CDONE:
+Done
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/05-simple-bus3$ 
+```
+
+La cuestión ahora es cómo integrarlo en apio, sin tener que utilizar el comando `apio raw`
+
+
