@@ -797,4 +797,15 @@ icepack _build/default/hardware.asc _build/default/hardware.bin
 
 Tengo que conseguir solucionarlo.
 
+En la documentación de Yosys indican que sí se soporta system verilog. En concreto las interfaces:
+
+https://yosyshq.readthedocs.io/projects/yosys/en/v0.48/yosys_internals/verilog.html
+
+Esta es la version de yosys que viene con apio 1.3.0:
+
+```bash
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/04-simple-bus2$ apio raw -- yosys --version
+Yosys 0.61+112 (git sha1 ac427a79b, clang++ 18.1.8 -fPIC -O3)
+```
+
 
