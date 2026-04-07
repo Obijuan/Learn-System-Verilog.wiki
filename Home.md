@@ -808,4 +808,8 @@ Esta es la version de yosys que viene con apio 1.3.0:
 Yosys 0.61+112 (git sha1 ac427a79b, clang++ 18.1.8 -fPIC -O3)
 ```
 
+En el repositorio de yosys hay ejemplos de interfaces: https://github.com/YosysHQ/yosys/tree/main/tests/svinterfaces
+
+Voy a probar alguno de esos ejemplos, a ver si saco algo en claro
+
 
