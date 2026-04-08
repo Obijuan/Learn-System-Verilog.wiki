@@ -1614,4 +1614,6 @@ endmodule
 
 El dibujo anterior del wishbone lo podemos poner de otra forma, que es compatible con Icestudio. La parte de interconexión se lleva a la derecha y los esclavos a la izquierda
 
+![](https://github.com/Obijuan/Learn-System-Verilog/blob/main/wiki/log/images/2026-04-08-img04-wishbone-diagram3.svg)  
+
 
