@@ -1342,6 +1342,15 @@ Esto es lo que vemos en la simulación:
 
 ![](https://github.com/Obijuan/Learn-System-Verilog/blob/main/wiki/log/images/2026-04-08-img01-sim.png)  
 
+La síntesis funciona perfecta!!!! En el circuito top se escribe en los puertos de leds los diferentes valores según que SW2 esté pulsado o no. Con SW1 se selecciona el puerto (combinacionalmente).
+
+Funciona perfecto!!! vaaaaamos!!! Esto es un gran avance...
+
+Tengo que seguir añadiendo periféricos wishbone... Pero voy a seguir haciendo pruebas con los leds. Quiero asegurarme que la lectura de los leds también se realiza correctamente (la escritura hemos visto que funciona perfecto)
+
+## 09-wishbone-leds-counter
+
+
 
 
 
