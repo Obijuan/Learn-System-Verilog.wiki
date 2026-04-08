@@ -1358,6 +1358,10 @@ Ya tengo la certeza de que los puertos de leds funcionan perfectamente, tanto en
 
 Ahora es el momento de profundizar un poco en el sistema de interconexión de los periféricos wishbone, para aprenderlo mejor. La idea es que la CPU, o en general el máster (puede ser otro circuito diferente a la cpu) se conecta al bloque de interconexión wishbone, y este es el que se conecta a los diferentes periféricos. Lo vemos en este dibujo
 
+![](https://github.com/Obijuan/Learn-System-Verilog/blob/main/wiki/log/images/2026-04-08-img02-wishbone-diagram1.svg)  
+
+Este es el esquema que se usa en el código HDL. Sin embargo, está todo "condensado" en un bus bidireccional. Dentor de este bus, algunas señales van del sentido maestro-esclavo, y otras a la inversa. En este otro diagrama se han separado. Las señales del maestro al esclavo son azules, mientras que las de los esclavos al maestro son verdes. Para conectar todas las señales verdes y que lleguen por un único bus hay que añadir elementos de selección (multiplexores) en la unidad de interconexión
+
 
 
 
