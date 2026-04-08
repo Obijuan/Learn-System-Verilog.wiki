@@ -1620,5 +1620,9 @@ A partir del código de la conexión de los 2 LEDs se obtiene el detalle del cir
 
 ![](https://github.com/Obijuan/Learn-System-Verilog/blob/main/wiki/log/images/2026-04-08-img05-wishbone-diagram4.svg)  
 
+## 11-wishbone-buttons
+
+Lo siguiente que voy a hacer es un módulo wishbone para la lectura de los pulsadores. En el HADES hay 5 pulsadores. Yo voy a hacer la maqueta con los pulsadores integrados de la Alhambra
+
 
 
