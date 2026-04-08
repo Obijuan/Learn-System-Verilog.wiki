@@ -1362,7 +1362,13 @@ Ahora es el momento de profundizar un poco en el sistema de interconexión de lo
 
 Este es el esquema que se usa en el código HDL. Sin embargo, está todo "condensado" en un bus bidireccional. Dentor de este bus, algunas señales van del sentido maestro-esclavo, y otras a la inversa. En este otro diagrama se han separado. Las señales del maestro al esclavo son azules, mientras que las de los esclavos al maestro son verdes. Para conectar todas las señales verdes y que lleguen por un único bus hay que añadir elementos de selección (multiplexores) en la unidad de interconexión
 
+![](https://github.com/Obijuan/Learn-System-Verilog/blob/main/wiki/log/images/2026-04-08-img03-wishbone-diagram2.svg) 
 
+Tengo que entender perfectamente este modelo, para luego hacer uno para icestudio, y buscar una arquitectura que permita la fácil conexión de periféricos
+
+Para entenderlo voy a re-hacer el wishbone-interconect pero sólo para los 2 leds, quitando los bucles de conexión genéricos y sustituyéndolos por conexiones cableadas
+
+El resultado tiene que ser el mismo que los ejemplos anteriores. Voy a partir primero del ejemplo **08-wishbone-leds**
 
 
 
