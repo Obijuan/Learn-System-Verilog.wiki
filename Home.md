@@ -1616,4 +1616,6 @@ El dibujo anterior del wishbone lo podemos poner de otra forma, que es compatibl
 
 ![](https://github.com/Obijuan/Learn-System-Verilog/blob/main/wiki/log/images/2026-04-08-img04-wishbone-diagram3.svg)  
 
+A partir del código de la conexión de los 2 LEDs se obtiene el detalle del circuito de interconexión del bus, que se detalla en este diagrama:
+
 
