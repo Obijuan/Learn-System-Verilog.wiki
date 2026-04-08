@@ -1350,6 +1350,15 @@ Tengo que seguir añadiendo periféricos wishbone... Pero voy a seguir haciendo 
 
 ## 09-wishbone-leds-counter
 
+En este ejemplo se leen los leds, y se incrementan. La idea es probar que se pueden leer. Y funciona tanto en simulación como en síntesis. Aunque, hay que tener cuidado con los rebotes. Pero se aprecia perfectamente que los leds (de ambos puertos) se incrementan. No pongo el código ni la simulación, pero funciona muy bien
+
+Ya tengo la certeza de que los puertos de leds funcionan perfectamente, tanto en lectura como escritura, y que puedo poner todos los que quiera
+
+## 10-wishbone-leds-learn
+
+Ahora es el momento de profundizar un poco en el sistema de interconexión de los periféricos wishbone, para aprenderlo mejor. La idea es que la CPU, o en general el máster (puede ser otro circuito diferente a la cpu) se conecta al bloque de interconexión wishbone, y este es el que se conecta a los diferentes periféricos. Lo vemos en este dibujo
+
+
 
 
 
