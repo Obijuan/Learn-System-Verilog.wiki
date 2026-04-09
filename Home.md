@@ -1634,4 +1634,6 @@ En la simulación no hace falta crear la máquina de estados. En el proceso prin
 
 ![](https://github.com/Obijuan/Learn-System-Verilog/blob/main/wiki/log/images/2026-04-09-img01-sim.png)  
 
+Voy a implementar el autómata en simulación, y luego lo llevo a la síntesis. El autómata lo voy a hacer de manera similar a como lo hago en Icestudio, siguiente las instrucciones de este cuaderno técnico:  [CT19: Autómatas](https://github.com/Obijuan/Cuadernos-tecnicos-FPGAs-libres/wiki/Aut%C3%B3matas)  
+
 
