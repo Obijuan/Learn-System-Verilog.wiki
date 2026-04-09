@@ -1630,4 +1630,8 @@ Lo siguiente que voy a hacer es un módulo wishbone para la lectura de los pulsa
 
 El primer paso es poner en marcha el wishbone de los botones para la Alhambra-II. Quiero aprovechar para hacer un **autómata** que lea los pulsadores y que escriba ese valor en los LEDs. Este comportamiento que se repita indefinidamente
 
+En la simulación no hace falta crear la máquina de estados. En el proceso principal de simulación se puede hacer todo el proceso, activando las señales correspondiente en los ciclos que toda. Esto es lo obtenido: primero se leen los pulsadores (0x03) y luego se escriben en los leds
+
+![](https://github.com/Obijuan/Learn-System-Verilog/blob/main/wiki/log/images/2026-04-09-img01-sim.png)  
+
 
