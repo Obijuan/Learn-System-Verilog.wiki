@@ -1819,5 +1819,12 @@ endmodule
 
 La síntesis funciona perfectamente. Al apretar los pulsadores de la Alhambra-II, se encienden los leds correspondientes. Pero todo esto a través del wishbone!!! Vaaaaamos!!!!
 
+## TODO
+* Meter el sincronizador, en este mismo ejemplo, y comprobar que sintetiza bien
+* Wishbone: Switches!
+* Wishbone: UART!! ESTE ES MUY MUY IMPORTANTE!!!
+* wishbone: RAM: Puerto de fetch!
+* wishbone: RAM: Puerto de datos
+* 
 
 
