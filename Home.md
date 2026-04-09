@@ -1628,4 +1628,6 @@ Lo siguiente que voy a hacer es un módulo wishbone para la lectura de los pulsa
 
 ## 11-wishbone-buttons
 
+El primer paso es poner en marcha el wishbone de los botones para la Alhambra-II. Quiero aprovechar para hacer un **autómata** que lea los pulsadores y que escriba ese valor en los LEDs. Este comportamiento que se repita indefinidamente
+
 
