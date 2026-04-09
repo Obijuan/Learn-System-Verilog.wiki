@@ -1624,5 +1624,8 @@ A partir del código de la conexión de los 2 LEDs se obtiene el detalle del cir
 
 Lo siguiente que voy a hacer es un módulo wishbone para la lectura de los pulsadores. En el HADES hay 5 pulsadores. Yo voy a hacer la maqueta con los pulsadores integrados de la Alhambra
 
+# Jueves,7-Abril-2026
+
+## 11-wishbone-buttons
 
 
