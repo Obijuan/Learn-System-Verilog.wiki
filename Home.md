@@ -1636,4 +1636,12 @@ En la simulación no hace falta crear la máquina de estados. En el proceso prin
 
 Voy a implementar el autómata en simulación, y luego lo llevo a la síntesis. El autómata lo voy a hacer de manera similar a como lo hago en Icestudio, siguiente las instrucciones de este cuaderno técnico:  [CT19: Autómatas](https://github.com/Obijuan/Cuadernos-tecnicos-FPGAs-libres/wiki/Aut%C3%B3matas)  
 
+Este es el autómata automatizado. El primero que he hecho tenía 4 estados, que luego he reducido a dos
+
+![](https://github.com/Obijuan/Learn-System-Verilog/blob/main/wiki/log/images/2026-04-09-img02-automata.svg)  
+
+El tránsito de un estado a otro se produce cuando ack se pone a 1, que indica que la transacción con el wishbone ha finalizado. La primera operación se realiza en el estado inicial: la lectura de los pulsadores. En la transición (T01) ack está a 1 y por tanto el dato está listo. Se almacena en un registro intermedio. Luego en el estado E1 se actualizan las señales para realizar la escritura en los LEDs. Cuando se produce la transición significa que esta escritura ya ha finalizado
+
+Este es el circuito que lo implementa:
+
 
