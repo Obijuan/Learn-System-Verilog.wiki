@@ -1825,6 +1825,9 @@ La síntesis funciona perfectamente. Al apretar los pulsadores de la Alhambra-II
 * Wishbone: UART!! ESTE ES MUY MUY IMPORTANTE!!!
 * wishbone: RAM: Puerto de fetch!
 * wishbone: RAM: Puerto de datos
-* 
+* wishbone: Segments!
+* wishbone: Timer!
+* wishbone: VGA!
+
 
 
