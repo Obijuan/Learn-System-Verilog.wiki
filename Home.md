@@ -1826,6 +1826,10 @@ Voy a meter el sincronizador en el ejemplo 11... Listo! Es importante tenerlo pa
 ## 12-wishbone-switches
 
 Voy a meter el wishbone de switches. Primero en simulación: todo lo que se lee de los switches se envía al wishbone de leds
+LISTA LA SIMULACION! He modificado el autómata para leer los pulsador, los switches, mezclarlos y escribirlos en los LEDs
+
+Vamos a por la síntesis!
+
 
 
 
