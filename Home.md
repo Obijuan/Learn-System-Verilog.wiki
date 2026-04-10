@@ -2046,6 +2046,10 @@ Listo!  La recepción funciona en simulación!!! Envío el bit de start y luego 
 
 ![](https://github.com/Obijuan/Learn-System-Verilog/blob/main/wiki/log/images/2026-04-10-img03-sim-rx.png)  
 
+Es muy interesante ver que los tipos enumerados se muestran en la simulación, en vez de números. Está de puta madre!!!
+
+Vamos a por la síntesis! Voy a hacer un primer ejemplo en el que se muestre el carácter recibido en los leds
+
 ## TODO
 
 * Wishbone: UART!! ESTE ES MUY MUY IMPORTANTE!!!
