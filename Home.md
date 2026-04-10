@@ -2042,6 +2042,10 @@ Siiiii!!! Vaaaaamos!!!!
 
 Repetimos lo mismo, pero con el receptor de la uart. Hay que echarlo a andar, primero sin el wishbone. Como siempre, empezamos en simulación, para tenerlo todo controlado
 
+Listo!  La recepción funciona en simulación!!! Envío el bit de start y luego dejo la línea a 1 para recibir 0xFF
+
+![](https://github.com/Obijuan/Learn-System-Verilog/blob/main/wiki/log/images/2026-04-10-img03-sim-rx.png)  
+
 ## TODO
 
 * Wishbone: UART!! ESTE ES MUY MUY IMPORTANTE!!!
