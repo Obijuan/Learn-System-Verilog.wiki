@@ -2032,6 +2032,12 @@ Los periféricos wishbone están instanciados, aunque no se usan. Este es el res
 
 Se pueden ver perfectametne todos los bits transmitido, así como el de start y stop
 
+SIIIII!!! Funciona!!! en el top de la síntesis he dejado lo del ejemplo anterior: Mostrar en los wishbone leds los wishbones botones y switches. Además, se realiza el envío continuo del carácter 'A', a la velocidad de 115200 baudios. Se puede ver perfectamente al abrir el GTKTERM:
+
+![](https://github.com/Obijuan/Learn-System-Verilog/blob/main/wiki/log/images/2026-04-10-img02-gtkterm.png)  
+
+Siiiii!!! Vaaaaamos!!!!
+
 ## TODO
 
 * Wishbone: UART!! ESTE ES MUY MUY IMPORTANTE!!!
