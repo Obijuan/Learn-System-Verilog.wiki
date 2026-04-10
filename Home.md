@@ -2050,6 +2050,12 @@ Es muy interesante ver que los tipos enumerados se muestran en la simulación, e
 
 Vamos a por la síntesis! Voy a hacer un primer ejemplo en el que se muestre el carácter recibido en los leds
 
+SIIIIII!!! VAAAAAMOS!!! se recibe que te cagas!!! Listos para pasar a la siguiente fase: mapear la uart en el wishbone!!!
+
+## 15-wishbone-uart
+
+
+
 ## TODO
 
 * Wishbone: UART!! ESTE ES MUY MUY IMPORTANTE!!!
