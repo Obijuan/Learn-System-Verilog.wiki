@@ -1840,6 +1840,16 @@ El parámetro UART_BAUD_RATE es 0032DCD5, que no se a qué velocidad se correspo
 He mirado en el top.sv de la síntesis, y el parámetro que se le pasa es de 115200 baudios
 En principio tenemos: Freq. de 50Mhz (periodo de 20ns) y 115200 baudios
 
+OK, he encontrado el parámetro: CLKS_PER_BIT. Indica cuántos ciclos hay entre dos bits consecutivos. Se calcula con esta operación:
+
+CLKS_PER_BIT = FREQ(HZ) / BAUD_RATE
+
+Para la placa basys3 este valor es de: CLKS_PER_BIT: 50_000_000 / 115200 = 434 aprox
+Para la Alhambra II tenemos: 12_000_000 / 115200 = 104 aprox
+
+Vamos a probar primero el módulo `uart_tx` que envía un dato por el puerto serie directamente, sin wishbone ni nada. Lo probamos primero en simulación. Solo hay que instanciar uart_tx, poner un valor en la entrada y enviar un pulso de arranque. Si se le envía '1' constante entonces está transmitiendo todo el rato... Es lo que voy a probar
+
+
 ## TODO
 
 * Wishbone: UART!! ESTE ES MUY MUY IMPORTANTE!!!
