@@ -1819,6 +1819,12 @@ endmodule
 
 La síntesis funciona perfectamente. Al apretar los pulsadores de la Alhambra-II, se encienden los leds correspondientes. Pero todo esto a través del wishbone!!! Vaaaaamos!!!!
 
+# Viernes,10-Abril-2026
+
+Voy a meter el sincronizador en el ejemplo 11
+
+
+
 ## TODO
 * Meter el sincronizador, en este mismo ejemplo, y comprobar que sintetiza bien
 * Wishbone: Switches!
