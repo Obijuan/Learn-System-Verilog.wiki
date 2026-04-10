@@ -1830,7 +1830,9 @@ LISTA LA SIMULACION! He modificado el autómata para leer los pulsador, los swit
 
 Vamos a por la síntesis! Listo! Funciona fenomanal! A la primera! He probado con 2 switches impresos, y con una pmod de 8 switches. Todo ok. NO he tenido que configurar los pull-ups
 
-## 13-wishbone-uart
+## 13-wishbone-uart-tx
+
+Vamos a por el transmisor de la UART. Esta parte es MUY MUY crítica! Es de lo más importante!
 
 
 ## TODO
