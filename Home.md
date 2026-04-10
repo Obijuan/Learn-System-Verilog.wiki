@@ -1821,12 +1821,19 @@ La síntesis funciona perfectamente. Al apretar los pulsadores de la Alhambra-II
 
 # Viernes,10-Abril-2026
 
-Voy a meter el sincronizador en el ejemplo 11
+Voy a meter el sincronizador en el ejemplo 11... Listo! Es importante tenerlo para la UART!
+
+## 12-wishbone-switches
+
+Voy a meter el wishbone de switches. Primero en simulación: todo lo que se lee de los switches se envía al wishbone de leds
+
+
+
 
 
 
 ## TODO
-* Meter el sincronizador, en este mismo ejemplo, y comprobar que sintetiza bien
+
 * Wishbone: Switches!
 * Wishbone: UART!! ESTE ES MUY MUY IMPORTANTE!!!
 * wishbone: RAM: Puerto de fetch!
