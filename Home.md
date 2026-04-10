@@ -1834,6 +1834,10 @@ Vamos a por la síntesis! Listo! Funciona fenomanal! A la primera! He probado co
 
 Vamos a por el transmisor de la UART. Esta parte es MUY MUY crítica! Es de lo más importante!
 
+El parámetro SYS_CLK_FREQUENCY_MHZ es 50. Es decir, que la frecuencia del procesador es de 50Mhz
+El parámetro UART_BAUD_RATE es 0032DCD5, que no se a qué velocidad se corresponde...
+
+
 
 ## TODO
 
