@@ -1828,17 +1828,13 @@ Voy a meter el sincronizador en el ejemplo 11... Listo! Es importante tenerlo pa
 Voy a meter el wishbone de switches. Primero en simulación: todo lo que se lee de los switches se envía al wishbone de leds
 LISTA LA SIMULACION! He modificado el autómata para leer los pulsador, los switches, mezclarlos y escribirlos en los LEDs
 
-Vamos a por la síntesis!
+Vamos a por la síntesis! Listo! Funciona fenomanal! A la primera! He probado con 2 switches impresos, y con una pmod de 8 switches. Todo ok. NO he tenido que configurar los pull-ups
 
-
-
-
-
+## 13-wishbone-uart
 
 
 ## TODO
 
-* Wishbone: Switches!
 * Wishbone: UART!! ESTE ES MUY MUY IMPORTANTE!!!
 * wishbone: RAM: Puerto de fetch!
 * wishbone: RAM: Puerto de datos
