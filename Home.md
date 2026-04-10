@@ -1837,7 +1837,7 @@ Vamos a por el transmisor de la UART. Esta parte es MUY MUY crítica! Es de lo m
 El parámetro SYS_CLK_FREQUENCY_MHZ es 50. Es decir, que la frecuencia del procesador es de 50Mhz
 El parámetro UART_BAUD_RATE es 0032DCD5, que no se a qué velocidad se corresponde...
 
-
+He mirado en el top.sv de la síntesis, y el parámetro que se le pasa es de 115200 baudios
 
 ## TODO
 
