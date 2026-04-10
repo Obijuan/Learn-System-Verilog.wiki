@@ -2038,6 +2038,10 @@ SIIIII!!! Funciona!!! en el top de la síntesis he dejado lo del ejemplo anterio
 
 Siiiii!!! Vaaaaamos!!!!
 
+## 14-wishbone-uart-rx
+
+Repetimos lo mismo, pero con el receptor de la uart. Hay que echarlo a andar, primero sin el wishbone. Como siempre, empezamos en simulación, para tenerlo todo controlado
+
 ## TODO
 
 * Wishbone: UART!! ESTE ES MUY MUY IMPORTANTE!!!
