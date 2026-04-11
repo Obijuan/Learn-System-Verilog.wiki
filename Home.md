@@ -2100,6 +2100,22 @@ Veo que la memoria está integrada directamente en el wishbone, así que la vamo
 
 La memoria está implementada en flanco de subida, como cualquier otro circuito, sin embargo, a la hora de instanciarla se usa el negado de clk, para que funcione en flanco de baja
 
+La memoria se inicializa a partir del archivo `init.mem`. Lo he generado a partir del programa `ops.s` y me he quedado sólo con las primeras instrucciones:
+
+* **Fichero**: init.mem
+
+```
+@00000000
+00100313 00000393 00480E37 00041EB7 
+00000013 00000013 00000013 00000013 
+00000013 000E0E13 C60E8E93 00100393 
+000002B7 00128293 400282B3 005032B3 
+```
+
+En la primera prueba de simulación se lee el primer valor correctamente: **0x00100313**
+
+
+
 ## TODO
 
 * wishbone: RAM: Puerto de fetch!
