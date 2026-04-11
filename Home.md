@@ -2168,6 +2168,8 @@ Ahora ya sí que se sintetiza memoria. ¡Bien!
 
 Por otro lado recuero el bug de las FPGAs ICE que cuando arranca el sistema, hasta que no pasan 32 ciclos de reloj la memoria NO está disponible. Por eso al cargar la primera vez no funciona. Si luego se da al reset sí que vemos el valor. Hay que añadir un código para tener la FPGA en hold durante 32 ciclos, y luego que arranque. Lo voy a probar....
 
+OK... en simulación ya lo tengo. El reset permanece a 1 y cuando pasan 32 ciclos se pone a 0, por lo que todo empieza a funcionar. Se supone que la memoria ya está inicializada en ese ciclo. Lo voy a probar en síntesis. Si fuese necesario lo aumento un poco más (64 ciclos)
+
 ## TODO
 
 * wishbone: RAM: Puerto de fetch!
