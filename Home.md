@@ -2114,7 +2114,13 @@ La memoria se inicializa a partir del archivo `init.mem`. Lo he generado a parti
 
 En la primera prueba de simulación se lee el primer valor correctamente: **0x00100313**
 
+Este es el resultado de la simulación:
 
+![](https://github.com/Obijuan/Learn-System-Verilog/blob/main/wiki/log/images/2026-04-11-img04-sim.png)  
+
+Vemos que la primera instrucción se lee perfectamente (cuando ack se pone a 1)
+
+La clave está ahora en la síntesis... ¿se puede reproducir esto en síntesis? Es la clave!!!!
 
 ## TODO
 
