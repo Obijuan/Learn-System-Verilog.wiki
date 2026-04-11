@@ -2122,6 +2122,23 @@ Vemos que la primera instrucción se lee perfectamente (cuando ack se pone a 1)
 
 La clave está ahora en la síntesis... ¿se puede reproducir esto en síntesis? Es la clave!!!!
 
+He logrado que se realice la síntesis: se lo traga sin warnings. Pero no funciona. Analizando lo que ocurre, vemos que NO se crean recursos de memoria:
+
+```
+Info: Device utilisation:
+Info:            ICESTORM_LC:     365/   7680     4%
+Info:           ICESTORM_RAM:       0/     32     0%
+Info:                  SB_IO:      23/    256     8%
+Info:                  SB_GB:       2/      8    25%
+Info:           ICESTORM_PLL:       0/      2     0%
+Info:            SB_WARMBOOT:       0/      1     0%
+```
+
+Lo primero que voy a hacer es modificar la simulación para leer la memoria mediante un autómata. NO vaya a ser que la memoria sí funcione pero que sea el bus mosi el que se queda a 0 (y es el miso el que estamos llevando a los leds)
+
+
+
+
 ## TODO
 
 * wishbone: RAM: Puerto de fetch!
