@@ -2136,7 +2136,9 @@ Info:            SB_WARMBOOT:       0/      1     0%
 
 Lo primero que voy a hacer es modificar la simulación para leer la memoria mediante un autómata. NO vaya a ser que la memoria sí funcione pero que sea el bus mosi el que se queda a 0 (y es el miso el que estamos llevando a los leds)
 
+OK. Ya tengo una versión de simulación con un autómata, que lee la primera dirección y la guarda en un registro. Y no hace nada más
 
+Vamos a probar esta versión en síntesis, para ir descartando problemas
 
 
 ## TODO
