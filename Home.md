@@ -2096,6 +2096,10 @@ En los LEDS (por wishbone) se ve el carácter recibido (del que se hace eco). Lo
 
 Esta es otra parte crítica: la memoria RAM. Vamos a echar un vistazo. Primero lo interesante sería sintetizar la ram tal cual, sin wishbone, y luego con los puertos wishbone (fetch y datos). Vamos a estudiarla!
 
+Veo que la memoria está integrada directamente en el wishbone, así que la vamos a probar junto con el wishbone. Pero de momento sólo vamos a probar un puerto y ver qué ocurre. Para probarla la vamos a inicializar con valores conocidos y leerlos secuencialmente
+
+
+
 ## TODO
 
 * wishbone: RAM: Puerto de fetch!
