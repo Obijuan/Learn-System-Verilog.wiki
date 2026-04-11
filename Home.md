@@ -2092,6 +2092,10 @@ Este es el resultado en el gtkterm. ¡Tenemos eco!!!
 
 En los LEDS (por wishbone) se ve el carácter recibido (del que se hace eco). Los butones y switches se cadan por la placa AP-LED8 directamente (sin wishbone). Esta actualización no se realiza continuamente, sino sólo cuando se recibe un carácter
 
+## 16-wishbone-ram
+
+Esta es otra parte crítica: la memoria RAM. Vamos a echar un vistazo. Primero lo interesante sería sintetizar la ram tal cual, sin wishbone, y luego con los puertos wishbone (fetch y datos). Vamos a estudiarla!
+
 ## TODO
 
 * wishbone: RAM: Puerto de fetch!
