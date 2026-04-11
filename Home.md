@@ -2182,6 +2182,10 @@ https://www.reddit.com/r/FPGA/comments/1qpolx1/populating_a_rom_with_readmemh_ap
 
 Es un bug de yosys. Están trabajando en un pull-request que se ha enviado hace dos semanas. Pero en el post comentan algunas soluciones... a ver si las consigo implementar...
 
+Este es el usuario que ha encontrado el workarround: https://github.com/RiltonF/Thermal_camera_ulx3s/tree/master  
+Voy a investigar ese repo...
+
+
 
 ## TODO
 
