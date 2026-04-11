@@ -2060,6 +2060,12 @@ En este ejemplo se espera a recibir un caracter por la uart (a través del wishb
 
 El autómata tiene ahora 8 estados. Este es el diagrama:
 
+![](https://github.com/Obijuan/Learn-System-Verilog/blob/main/wiki/log/images/2026-04-11-img01-automata.svg)  
+
+Los estados E0 y E4 son de espera: Se lee el estado de la UART (de transmisión y recepción) y en función de los bits leidos se vuelve al estado anterior o se avanza. La primera espera es hasta que llega un carácter. La segunda es hasta que se transmite el eco
+
+No voy a dibujar el circuito completo, sólo el que hay entre los estados E0 y E1. Es necesario utilizar un demultiplexor para separar los caminos: uno hacia atrás y otro hacia adelante:
+
 
 
 
