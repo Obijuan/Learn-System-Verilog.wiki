@@ -2072,6 +2072,24 @@ Lista la simulación!! FUNCIONA!!
 
 Pasamos a la síntesis y también funciona!!!!!
 
+Estos son los recursos consumidos:
+
+```
+Info: Device utilisation:
+Info:            ICESTORM_LC:     378/   7680     4%
+Info:           ICESTORM_RAM:       0/     32     0%
+Info:                  SB_IO:      23/    256     8%
+Info:                  SB_GB:       2/      8    25%
+Info:           ICESTORM_PLL:       0/      2     0%
+Info:            SB_WARMBOOT:       0/      1     0%
+```
+
+Los bloques lógicos están al 4%!!! Vaaaaamos!!!
+
+Este es el resultado en el gtkterm. ¡Tenemos eco!!!
+
+![](https://github.com/Obijuan/Learn-System-Verilog/blob/main/wiki/log/images/2026-04-11-img03-gtkwave.png)  
+
 ## TODO
 
 * wishbone: RAM: Puerto de fetch!
