@@ -2180,6 +2180,7 @@ He buscado en google, y a este usuario le ha pasado lo mismo:
 
 https://www.reddit.com/r/FPGA/comments/1qpolx1/populating_a_rom_with_readmemh_appears_not_to/?tl=es-419
 
+Es un bug de yosys. Están trabajando en un pull-request que se ha enviado hace dos semanas. Pero en el post comentan algunas soluciones... a ver si las consigo implementar...
 
 
 ## TODO
