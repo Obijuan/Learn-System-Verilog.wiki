@@ -2066,12 +2066,14 @@ Los estados E0 y E4 son de espera: Se lee el estado de la UART (de transmisión 
 
 No voy a dibujar el circuito completo, sólo el que hay entre los estados E0 y E1. Es necesario utilizar un demultiplexor para separar los caminos: uno hacia atrás y otro hacia adelante:
 
+![](https://github.com/Obijuan/Learn-System-Verilog/blob/main/wiki/log/images/2026-04-11-img02-cto.svg)  
 
+Lista la simulación!! FUNCIONA!!
 
+Pasamos a la síntesis y también funciona!!!!!
 
 ## TODO
 
-* Wishbone: UART!! ESTE ES MUY MUY IMPORTANTE!!!
 * wishbone: RAM: Puerto de fetch!
 * wishbone: RAM: Puerto de datos
 * wishbone: Segments!
