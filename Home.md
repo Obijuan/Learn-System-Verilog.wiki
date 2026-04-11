@@ -2176,6 +2176,12 @@ El siguiente paso es lograr que se inicialice desde el fichero...
 NO lo consigo... tengo que mirar en los diseños donde sí lo tengo funcionando... Lo voy a mirar en el riscv que tengo en icestudio
 Mierda... no lo consigo.... no se inicializa desde el puto fichero!!!
 
+He buscado en google, y a este usuario le ha pasado lo mismo:
+
+https://www.reddit.com/r/FPGA/comments/1qpolx1/populating_a_rom_with_readmemh_appears_not_to/?tl=es-419
+
+
+
 ## TODO
 
 * wishbone: RAM: Puerto de fetch!
