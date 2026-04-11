@@ -2173,7 +2173,7 @@ OK... en simulación ya lo tengo. El reset permanece a 1 y cuando pasan 32 ciclo
 cojonudo! En síntesis ya funciona al 100%. Cambio el valor de la primera posicion de memoria, lo cargo y se ve. Estoy pensando que este retraso de 32 ciclos es sólo tras la carga del bitstream desde el ordenador. Pero en cualquier caso mejor dejarlo así: con retraso de 32 ciclos
 
 El siguiente paso es lograr que se inicialice desde el fichero...
-
+NO lo consigo... tengo que mirar en los diseños donde sí lo tengo funcionando... Lo voy a mirar en el riscv que tengo en icestudio
 
 ## TODO
 
