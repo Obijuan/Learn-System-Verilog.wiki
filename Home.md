@@ -2185,7 +2185,8 @@ Es un bug de yosys. Están trabajando en un pull-request que se ha enviado hace 
 Este es el usuario que ha encontrado el workarround: https://github.com/RiltonF/Thermal_camera_ulx3s/tree/master  
 Voy a investigar ese repo...
 
-
+No llego a tener clara la solución. PERO parece que el problema está en que hay que leer los modulos de memoria con `-p "read -sv memory.sv"` 
+Porque ahí sí que se rellenan... NO con read_slang... Así que lo voy a intentar separar en dos modulos diferentes... a ver qué pasa
 
 ## TODO
 
