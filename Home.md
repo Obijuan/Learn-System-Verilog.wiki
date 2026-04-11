@@ -2140,6 +2140,33 @@ OK. Ya tengo una versión de simulación con un autómata, que lee la primera di
 
 Vamos a probar esta versión en síntesis, para ir descartando problemas
 
+La siguiente hipótesis es que NO se esté inicializando la memoria desde el fichero (en síntesis). Tal vez porque no esté soportado... y por eso la memoria se sustituye por algo a 0. Voy a intentar inicializar la memoria sin lectura de fichero....
+
+SIIIIII!  Ya lo  tengo. Por un lado he conseguido que se cree la memoria inicializando a pelo:
+
+```systemverilog
+    // Inicialización
+    initial begin
+        for (int i = 0; i < 100; i++) begin
+            memory[i] = 'hF3 + i;
+        end
+    end
+```
+Al sintetizar ahora se obtiene esto:
+
+```
+Info: Device utilisation:
+Info:            ICESTORM_LC:     385/   7680     5%
+Info:           ICESTORM_RAM:       4/     32    12%
+Info:                  SB_IO:      23/    256     8%
+Info:                  SB_GB:       3/      8    37%
+Info:           ICESTORM_PLL:       0/      2     0%
+Info:            SB_WARMBOOT:       0/      1     0%
+```
+
+Ahora ya sí que se sintetiza memoria. ¡Bien!
+
+Por otro lado recuero el bug de las FPGAs ICE que cuando arranca el sistema, hasta que no pasan 32 ciclos de reloj la memoria NO está disponible. Por eso al cargar la primera vez no funciona. Si luego se da al reset sí que vemos el valor. Hay que añadir un código para tener la FPGA en hold durante 32 ciclos, y luego que arranque. Lo voy a probar....
 
 ## TODO
 
