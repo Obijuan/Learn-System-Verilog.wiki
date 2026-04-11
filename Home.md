@@ -2188,6 +2188,16 @@ Voy a investigar ese repo...
 No llego a tener clara la solución. PERO parece que el problema está en que hay que leer los modulos de memoria con `-p "read -sv memory.sv"` 
 Porque ahí sí que se rellenan... NO con read_slang... Así que lo voy a intentar separar en dos modulos diferentes... a ver qué pasa
 
+La cosa se complica... así que lo dejo funcionando con inicialización explícita (sin fichero) y comienzo un ejemplo nuevo donde vamos a crear una ROM e intentar instanciarla en el wishbone...
+
+## 17-wishbone-ram2
+
+El ejemplo 16 funciona muy bien, y por tanto se puede utilizar para seguir avanzando. En este ejemplo voy a intentar crear una memoria separada, en un fichero separado, para poder inicializarlo desde fichero. La idea es instanciar esta memoria dentro del wishbone. A ver si así conseguimos que funcione
+
+La funcionalidad va a ser la misma que la del ejemplo 16: Mostrar en los leds el primer elemento de la memoria
+
+
+
 ## TODO
 
 * wishbone: RAM: Puerto de fetch!
