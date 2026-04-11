@@ -2054,6 +2054,13 @@ SIIIIII!!! VAAAAAMOS!!! se recibe que te cagas!!! Listos para pasar a la siguien
 
 ## 15-wishbone-uart
 
+Llega el momento de integrar el transmisor y receptor en el wishbone, y ponerlo en marcha. Además quiero mantener los wishbones anteriores, para ir viendo cómo crecen los recursos consumidos
+
+En este ejemplo se espera a recibir un caracter por la uart (a través del wishbone) y se vuelve a enviar al pc (eco), también a través del wishbone. Además se este valor recibido se escribe en los leds (a través del wishbone). Para mantener los wishbons de botones y switches antes de volver a comenzar se leen y se guardan en los registros read_buttons y read_switches
+
+El autómata tiene ahora 8 estados. Este es el diagrama:
+
+
 
 
 ## TODO
