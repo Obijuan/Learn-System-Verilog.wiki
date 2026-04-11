@@ -2170,6 +2170,10 @@ Por otro lado recuero el bug de las FPGAs ICE que cuando arranca el sistema, has
 
 OK... en simulación ya lo tengo. El reset permanece a 1 y cuando pasan 32 ciclos se pone a 0, por lo que todo empieza a funcionar. Se supone que la memoria ya está inicializada en ese ciclo. Lo voy a probar en síntesis. Si fuese necesario lo aumento un poco más (64 ciclos)
 
+cojonudo! En síntesis ya funciona al 100%. Cambio el valor de la primera posicion de memoria, lo cargo y se ve. Estoy pensando que este retraso de 32 ciclos es sólo tras la carga del bitstream desde el ordenador. Pero en cualquier caso mejor dejarlo así: con retraso de 32 ciclos
+
+
+
 ## TODO
 
 * wishbone: RAM: Puerto de fetch!
