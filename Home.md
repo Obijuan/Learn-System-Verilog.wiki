@@ -2090,6 +2090,8 @@ Este es el resultado en el gtkterm. ¡Tenemos eco!!!
 
 ![](https://github.com/Obijuan/Learn-System-Verilog/blob/main/wiki/log/images/2026-04-11-img03-gtkwave.png)  
 
+En los LEDS (por wishbone) se ve el carácter recibido (del que se hace eco). Los butones y switches se cadan por la placa AP-LED8 directamente (sin wishbone). Esta actualización no se realiza continuamente, sino sólo cuando se recibe un carácter
+
 ## TODO
 
 * wishbone: RAM: Puerto de fetch!
