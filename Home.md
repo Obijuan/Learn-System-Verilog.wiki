@@ -2098,7 +2098,7 @@ Esta es otra parte crítica: la memoria RAM. Vamos a echar un vistazo. Primero l
 
 Veo que la memoria está integrada directamente en el wishbone, así que la vamos a probar junto con el wishbone. Pero de momento sólo vamos a probar un puerto y ver qué ocurre. Para probarla la vamos a inicializar con valores conocidos y leerlos secuencialmente
 
-
+La memoria está implementada en flanco de subida, como cualquier otro circuito, sin embargo, a la hora de instanciarla se usa el negado de clk, para que funcione en flanco de baja
 
 ## TODO
 
