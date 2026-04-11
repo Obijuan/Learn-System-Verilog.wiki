@@ -2196,6 +2196,7 @@ El ejemplo 16 funciona muy bien, y por tanto se puede utilizar para seguir avanz
 
 La funcionalidad va a ser la misma que la del ejemplo 16: Mostrar en los leds el primer elemento de la memoria
 
+Se utilizan recursos de memoria de la fpga cuando la memoria tiene al menos 128 palabras (512 bytes). He modificado el fichero init.list para tenga un tamaño como ese
 
 
 ## TODO
