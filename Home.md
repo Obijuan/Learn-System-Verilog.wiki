@@ -2239,10 +2239,10 @@ Vamos a implementar un ejemplo de leer la memoria y sacarlas por los leds (direc
 * Pruebas de lectura/escritura
 * wishbone: RAM: Puerto de fetch!
 * wishbone: RAM: Puerto de datos
-* wishbone: Timer!
-* Estaba de Fetch!
+* Etapa de Fetch!
 
 ## TODO2
+* wishbone: Timer!
 * wishbone: Segments!
 * wishbone: VGA!
 * wishbone: test!
