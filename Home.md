@@ -2267,11 +2267,13 @@ Solucionado. La lectura era correcta, el problema estaba en que se escribía. En
 
 NO me ha funcionado... pero esto ya me ha pasado antes. Tengo que hacer que tanto la síntesis como la simulación sea casi iguales. Voy a refactorizar...
 
-Ya lo tengo. Ahora vuelvo a probar con la síntesis
+Ya lo tengo. Ahora vuelvo a probar con la síntesis. SIIII! Funciona en la simulación
+
+Lo siguiente es pensar en una pruebas de escritura, pero eso lo haré en el siguiente ejemplo
+
+## 20-wishbone-ram5
 
 ## TODO
-* Convertir la memoria en una de doble puerto
-* Integrar el doble puerto en el wishbon
 * Pruebas de lectura/escritura
 * wishbone: RAM: Puerto de fetch!
 * wishbone: RAM: Puerto de datos
