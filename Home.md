@@ -2233,6 +2233,10 @@ Vamos a implementar un ejemplo de leer la memoria y sacarlas por los leds (direc
 
 Ya lo tengo funcionando en la simulación... pero en la síntesis no funciona... Estoy en el infierno de la FPGA! La memoria sí que se ha sintetizado. Ese no es el problema...
 
+OK... solucionado. Había una errata en el fichero de síntesis (y difería del de la simulación). Del estado 7 se pasaba al 0, aunque el estado 8 se activaba. Ya esta soluciona. La memoria la he hecho del tamaño máximo: 2**14 palabras = 16K palabras. La memoria del hades tiene menos, así que de puta madre...
+
+De momento la dejo así al máximo
+
 # Domingo, 12-Abril-2026
 
 ## 18-wishbone-ram3
