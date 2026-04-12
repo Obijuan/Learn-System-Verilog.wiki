@@ -2273,6 +2273,8 @@ Lo siguiente es pensar en una pruebas de escritura, pero eso lo haré en el sigu
 
 ## 20-wishbone-ram5
 
+Estoy leyendo en paralelo la memoria a través del bus de fetch. En simulación funciona pero en síntesis se va todo a la porra... Antes de empezar con la escritura tengo que encontrar este problema, no vaya a ser que haya algo mal en la memoria...
+
 ## TODO
 * Pruebas de lectura/escritura
 * wishbone: RAM: Puerto de fetch!
