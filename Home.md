@@ -2257,7 +2257,9 @@ OK... ya lo tengo funcionando... no me salían resultados coherentes... y lo que
 
 ## 19-wishbone-ram4
 
-Lo siguiente es convertir la memoria en una de doble puerto. Un puerto de lectura (fetch) y el otro de lectura/escritura
+Lo siguiente es convertir la memoria en una de doble puerto. Un puerto de lectura (fetch) y el otro de lectura/escritura. En este primer ejemplo solo voy a hacer la lectura de la memoria a través del nuevo puerto. La escritura la dejamos para el próximo ejemplo
+
+La simulación ya funciona!!! Vamos a la síntesis...
 
 ## TODO
 * Convertir la memoria en una de doble puerto
