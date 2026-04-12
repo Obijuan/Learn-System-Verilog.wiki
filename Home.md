@@ -2241,11 +2241,20 @@ De momento la dejo así al máximo
 
 ## 18-wishbone-ram3
 
+Voy a cambiar la ocupación de la memoria al 50%, por si en la síntesis del resto se necesita un poco más...
+
+```
+Info: Device utilisation:
+Info:            ICESTORM_LC:     482/   7680     6%
+Info:           ICESTORM_RAM:      16/     32    50%
+Info:                  SB_IO:      23/    256     8%
+Info:                  SB_GB:       5/      8    62%
+Info:           ICESTORM_PLL:       0/      2     0%
+Info:            SB_WARMBOOT:       0/      1     0%
+```
 
 
 ## TODO
-* Automata de lectura de memoria y mostrar en leds (con contador de direccion)
-* Poner tamaño maximo de la memoria (y compararla con el hades....)
 * Convertir la memoria en una de doble puerto
 * Integrar el doble puerto en el wishbon
 * Pruebas de lectura/escritura
