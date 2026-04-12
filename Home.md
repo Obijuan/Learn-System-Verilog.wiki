@@ -2288,6 +2288,22 @@ ERROR: Unable to place cell 'u_whisbone_ram.u_mem.mem.0.61_RAM', no BELs remaini
 (apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/20-wishbone-ram5$ 
 ```
 
+Al activar el log aparece esto:
+
+```
+Info: Device utilisation:
+Info:            ICESTORM_LC:     722/   7680     9%
+Info:           ICESTORM_RAM:      40/     32   125%
+Info:                  SB_IO:      23/    256     8%
+Info:                  SB_GB:       4/      8    50%
+Info:           ICESTORM_PLL:       0/      2     0%
+Info:            SB_WARMBOOT:       0/      1     0%
+```
+
+Por alguna extraña razón se usa más memoria, y no hay suficiente. Lo voy a socionar de momento bajando el tamaño de la memoria...
+
+
+
 
 
 ## TODO
