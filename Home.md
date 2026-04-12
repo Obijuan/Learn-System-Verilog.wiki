@@ -2275,6 +2275,21 @@ Lo siguiente es pensar en una pruebas de escritura, pero eso lo haré en el sigu
 
 Estoy leyendo en paralelo la memoria a través del bus de fetch. En simulación funciona pero en síntesis se va todo a la porra... Antes de empezar con la escritura tengo que encontrar este problema, no vaya a ser que haya algo mal en la memoria...
 
+ok... he encontrado un problema que he solucionado, y ahora sale un error en la síntesis:
+
+```
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/20-wishbone-ram5$ ./build.sh 
+Top level design units:
+    top
+
+Build succeeded: 0 errors, 0 warnings
+ERROR: Unable to place cell 'u_whisbone_ram.u_mem.mem.0.61_RAM', no BELs remaining to implement cell type 'ICESTORM_RAM'
+0 warnings, 1 error
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/20-wishbone-ram5$ 
+```
+
+
+
 ## TODO
 * Pruebas de lectura/escritura
 * wishbone: RAM: Puerto de fetch!
