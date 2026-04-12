@@ -2318,12 +2318,10 @@ Y funciona!!. Para probar la escritura voy a pasar al siguiente ejemplo
 
 ## 21-wishbone-ram6
 
-
+Ya lo tengo funcionando en simulación y síntesis... ¡Ya está la memoria al 100%!. Ya está todo listo para empezar con la síntesis de las etapas del RISCV!! Ahora es cuando empieza lo importante!!!
 
 
 ## TODO
-* Pruebas de lectura/escritura
-* wishbone: RAM: Puerto de datos
 * Etapa de Fetch!
 
 ## TODO2
