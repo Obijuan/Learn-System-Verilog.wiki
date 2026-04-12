@@ -2253,6 +2253,11 @@ Info:           ICESTORM_PLL:       0/      2     0%
 Info:            SB_WARMBOOT:       0/      1     0%
 ```
 
+OK... ya lo tengo funcionando... no me salían resultados coherentes... y lo que pasaba es el el LED D5 de la AP-LEDS está fundido!! Estoy usando el pmod de digilent y todo va ok ahora... pfffff menos mal. Ese bug era complicado!
+
+## 19-wishbone-ram4
+
+Lo siguiente es convertir la memoria en una de doble puerto. Un puerto de lectura (fetch) y el otro de lectura/escritura
 
 ## TODO
 * Convertir la memoria en una de doble puerto
