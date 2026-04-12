@@ -2300,9 +2300,19 @@ Info:           ICESTORM_PLL:       0/      2     0%
 Info:            SB_WARMBOOT:       0/      1     0%
 ```
 
-Por alguna extraña razón se usa más memoria, y no hay suficiente. Lo voy a socionar de momento bajando el tamaño de la memoria...
+Por alguna extraña razón se usa más memoria, y no hay suficiente. Lo voy a slucionar de momento bajando el tamaño de la memoria...
 
+Ahora ya sintetiza, y la memoria está al 62%
 
+```
+Info: Device utilisation:
+Info:            ICESTORM_LC:     671/   7680     8%
+Info:           ICESTORM_RAM:      20/     32    62%
+Info:                  SB_IO:      23/    256     8%
+Info:                  SB_GB:       4/      8    50%
+Info:           ICESTORM_PLL:       0/      2     0%
+Info:            SB_WARMBOOT:       0/      1     0%
+```
 
 
 
