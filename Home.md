@@ -2231,6 +2231,14 @@ Ahora me tengo que asegurar que cumple bien con el interface wishbone... este ej
 
 Vamos a implementar un ejemplo de leer la memoria y sacarlas por los leds (directamente, sin wishbone), pero integrado en el bucle principal que tengo que accede a todos los wishbones. En cada vuelta se incrementa un contador con la dirección de forma que se muestren en los leds el byte de menor peso de cada posicion de memoria (se puede hacer también que se muestren los otros butes con los switches, para estar seguros 100% que se se leen todos los bytes (switches sin wishbone)
 
+Ya lo tengo funcionando en la simulación... pero en la síntesis no funciona... Estoy en el infierno de la FPGA! La memoria sí que se ha sintetizado. Ese no es el problema...
+
+# Domingo, 12-Abril-2026
+
+## 18-wishbone-ram3
+
+
+
 ## TODO
 * Automata de lectura de memoria y mostrar en leds (con contador de direccion)
 * Poner tamaño maximo de la memoria (y compararla con el hades....)
