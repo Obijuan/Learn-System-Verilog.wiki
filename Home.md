@@ -2261,6 +2261,8 @@ Lo siguiente es convertir la memoria en una de doble puerto. Un puerto de lectur
 
 La simulación ya funciona!!! Vamos a la síntesis...
 
+NO, la simulación no funciona del todo... la síntesis me ha chivado que hay una señal sin conectar (port_b.sel)... al conectarla se jode todo
+
 ## TODO
 * Convertir la memoria en una de doble puerto
 * Integrar el doble puerto en el wishbon
