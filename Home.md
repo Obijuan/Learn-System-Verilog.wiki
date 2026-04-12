@@ -2314,11 +2314,15 @@ Info:           ICESTORM_PLL:       0/      2     0%
 Info:            SB_WARMBOOT:       0/      1     0%
 ```
 
+Y funciona!!. Para probar la escritura voy a pasar al siguiente ejemplo
+
+## 21-wishbone-ram6
+
+
 
 
 ## TODO
 * Pruebas de lectura/escritura
-* wishbone: RAM: Puerto de fetch!
 * wishbone: RAM: Puerto de datos
 * Etapa de Fetch!
 
