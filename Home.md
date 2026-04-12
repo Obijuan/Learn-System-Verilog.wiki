@@ -2265,7 +2265,9 @@ NO, la simulación no funciona del todo... la síntesis me ha chivado que hay un
 
 Solucionado. La lectura era correcta, el problema estaba en que se escribía. En la escritura no se comprobaba en qué dirección se hacía... Ya está arreglado. Vamos a probar ahora en la síntesis...
 
+NO me ha funcionado... pero esto ya me ha pasado antes. Tengo que hacer que tanto la síntesis como la simulación sea casi iguales. Voy a refactorizar...
 
+Ya lo tengo. Ahora vuelvo a probar con la síntesis
 
 ## TODO
 * Convertir la memoria en una de doble puerto
