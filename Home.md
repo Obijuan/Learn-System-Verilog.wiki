@@ -2360,9 +2360,15 @@ El objetivo es que se ejecute una instrucción cada vez que se pulse SW1. Esto p
 
 OK... ya tengo hecha la sincronización de sw1 y sw2. Me encanta que sea el mismo código para síntesis y simulación. Vamos a por los antirrebotes. En simulación es complicado, pero bueno...
 
+Listo! Ya tengo el antirrebotes y el detector de flancos de subida tanto en simulación como en síntesis. Me ha quedado bastante bien, la verdad. Como ejemplo he hecho un contador que se muestra por los leds, además de verse el código máquina capturado en un ciclo fijo
+
+Voy a pasar al siguiente ejemplo, para intentar hacer el fetch paso a paso
+
+## 25-Feltch-step
+
+
+
 ## TODO
-* Antirrebotes para SW1
-* Detección de flanco de subida para SW1
 * Fetch: Ejecución paso a paso...
 * Hacer programa "hola mundo" para encender un led
 
