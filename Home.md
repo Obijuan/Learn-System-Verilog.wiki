@@ -2320,6 +2320,26 @@ Y funciona!!. Para probar la escritura voy a pasar al siguiente ejemplo
 
 Ya lo tengo funcionando en simulación y síntesis... ¡Ya está la memoria al 100%!. Ya está todo listo para empezar con la síntesis de las etapas del RISCV!! Ahora es cuando empieza lo importante!!!
 
+# Lunes, 13-Abril-2026
+
+## 22-Fetch
+
+Vamos con la etapa de fetch. Ya tengo la versión en simulación funcionando. En el gtkwave se ve el contador de programa y las instrucciones en código máquina
+
+La síntesis, como es normal, ha dado más guerra y ya tengo una versión que se sintetiza sin warnings. Me he asegurado que se genere la ram. Esta es la salida:
+
+```
+Info: Device utilisation:
+Info:            ICESTORM_LC:      76/   7680     0%
+Info:           ICESTORM_RAM:       8/     32    25%
+Info:                  SB_IO:      17/    256     6%
+Info:                  SB_GB:       4/      8    50%
+Info:           ICESTORM_PLL:       0/      2     0%
+Info:            SB_WARMBOOT:       0/      1     0%
+```
+
+El contador de programa y las instrucciones (solo las partes bajas) se sacan por los LEDs. Sin embargo, en la síntesis no se ve nada... ni siquiera se iluminan un poco los leds. Así que toda depurar... tengo que encontrar una forma creativa de averiguar qué es lo que está pasando...
+
 
 ## TODO
 * Etapa de Fetch!
