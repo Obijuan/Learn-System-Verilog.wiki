@@ -2368,6 +2368,16 @@ Voy a pasar al siguiente ejemplo, para intentar hacer el fetch paso a paso
 
 LISTO!!! Joder... me ha quedado de puta madre. He hecho un autómata de dos estados para pasar del estado READY a STALL. De esta forma arranca fetch y se muestran en los leds la instrucción y el pc, y se queda esperando a que se aprieta el pulsador. Con cada pulsación se pasa a la siguiente instrucción! Funciona muy muy bien!!!! vaaaaamos!! La fase de fetch está funcionando de puta madre!!!! Tanto en simulación como en síntesis
 
+```
+Info: Device utilisation:
+Info:            ICESTORM_LC:     109/   7680     1%
+Info:           ICESTORM_RAM:       8/     32    25%
+Info:                  SB_IO:      19/    256     7%
+Info:                  SB_GB:       5/      8    62%
+Info:           ICESTORM_PLL:       0/      2     0%
+Info:            SB_WARMBOOT:       0/      1     0%
+```
+
 
 ## TODO
 * Hacer programa "hola mundo" para encender un led
