@@ -2379,7 +2379,7 @@ Info:            SB_WARMBOOT:       0/      1     0%
 ```
 ## 26-Decode
 
-
+Vamos a por la decodificación. Lo primero es ponerla en marcha en la simulación
 
 ## TODO
 * Hacer programa "hola mundo" para encender un led
