@@ -2344,6 +2344,14 @@ Voy a utilizar la señal de reset negada, la que llega del bit 5 del contador pa
 
 Este método ha funcionado, y he podido ver los 4 primeros valores de las instrucciones: OK!!!! La etapa de fetch en principio la tengo funcionando!!!
 
+Antes de avanzar a otras etapas, voy a preparar el entorno para que las pruebas en síntesis sean más fáciles. Lo ideal sería que se ejecute una instrucción cada vez que se apriete el pulsador. Así se puede probar la síntesis de puta madre. Pero para tenerlo disponible tengo que hacer muchas cosas: preparar los antirrebotes, detectores de flancos etc. Todos ellos los tengo en icestudio, pero tengo que rehacerlos en system verilog para estas pruebas. Iré poco a poco
+
+Otra cosa importante es unificar la simulación con la síntesis, para no tener que estar haciendo copy&paste de un fichero a otro. Por experiencia he visto que esto causa mucho problemas. Voy a empezar por aquí
+
+## 23-Fetch-mcu
+
+La idea es meter en el fichero mcu.sv el diseño actual (o las pruebas), pero el código que vale tanto para simular como para síntesis. Luego se hacen 2 entidades top que instancian mcu. Una es solo para simulacion y la otra para síntesis. Normalmente yo trabajaré dentro de mcu, por lo que los cambios aplicarán a ambos ecosistemas. Este es el proposito del ejemplo 23
+
 ## TODO
 * Etapa de Fetch!
 
