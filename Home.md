@@ -2358,8 +2358,9 @@ OK... ya lo tengo todo metido en mcu: el mismo ejemplo que el anterior. Funciona
 
 El objetivo es que se ejecute una instrucción cada vez que se pulse SW1. Esto permite estar 100% seguros que la etapa fetch funciona, y además dejo la infraestructura lista para facilitar las pruebas del resto de etapas
 
+OK... ya tengo hecha la sincronización de sw1 y sw2. Me encanta que sea el mismo código para síntesis y simulación. Vamos a por los antirrebotes. En simulación es complicado, pero bueno...
+
 ## TODO
-* Entrada de pulsador SW1 con sincronizacion
 * Antirrebotes para SW1
 * Detección de flanco de subida para SW1
 * Fetch: Ejecución paso a paso...
