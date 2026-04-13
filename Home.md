@@ -2385,6 +2385,18 @@ ok, ya está solucionado. Tenía que añadir el flag `--trace-structs`. Ahora s�
 
 La simulación ya está funcionando. Se puede adaptar mejor para la síntesis, pero creo voy a sintetizar primero, que es lo complicado y luego lo mejoro para garantizar que la decodificación funciona...
 
+¡Ya lo he conseguido sintetizar! Todavía no lo he probado, pero al menos ya sintetiza! Este es el resultado
+
+```
+Info: Device utilisation:
+Info:            ICESTORM_LC:     204/   7680     2%
+Info:           ICESTORM_RAM:      20/     32    62%
+Info:                  SB_IO:      19/    256     7%
+Info:                  SB_GB:       6/      8    75%
+Info:           ICESTORM_PLL:       0/      2     0%
+Info:            SB_WARMBOOT:       0/      1     0%
+```
+
 ## TODO
 * Hacer programa "hola mundo" para encender un led
 
