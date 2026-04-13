@@ -2340,6 +2340,7 @@ Info:            SB_WARMBOOT:       0/      1     0%
 
 El contador de programa y las instrucciones (solo las partes bajas) se sacan por los LEDs. Sin embargo, en la síntesis no se ve nada... ni siquiera se iluminan un poco los leds. Así que toda depurar... tengo que encontrar una forma creativa de averiguar qué es lo que está pasando...
 
+Voy a utilizar la señal de reset negada, la que llega del bit 5 del contador para alimentar un contador unario que a su salida hace que se capture el valor del PC
 
 ## TODO
 * Etapa de Fetch!
