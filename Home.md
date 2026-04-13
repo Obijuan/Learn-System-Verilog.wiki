@@ -2366,10 +2366,10 @@ Voy a pasar al siguiente ejemplo, para intentar hacer el fetch paso a paso
 
 ## 25-Feltch-step
 
+LISTO!!! Joder... me ha quedado de puta madre. He hecho un autómata de dos estados para pasar del estado READY a STALL. De esta forma arranca fetch y se muestran en los leds la instrucción y el pc, y se queda esperando a que se aprieta el pulsador. Con cada pulsación se pasa a la siguiente instrucción! Funciona muy muy bien!!!! vaaaaamos!! La fase de fetch está funcionando de puta madre!!!! Tanto en simulación como en síntesis
 
 
 ## TODO
-* Fetch: Ejecución paso a paso...
 * Hacer programa "hola mundo" para encender un led
 
 ## TODO2
