@@ -2383,6 +2383,8 @@ Vamos a por la decodificación. Lo primero es ponerla en marcha en la simulació
 
 ok, ya está solucionado. Tenía que añadir el flag `--trace-structs`. Ahora sí que puedo ver todas las estructuras
 
+La simulación ya está funcionando. Se puede adaptar mejor para la síntesis, pero creo voy a sintetizar primero, que es lo complicado y luego lo mejoro para garantizar que la decodificación funciona...
+
 ## TODO
 * Hacer programa "hola mundo" para encender un led
 
