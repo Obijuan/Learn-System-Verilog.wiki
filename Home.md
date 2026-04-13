@@ -2381,6 +2381,8 @@ Info:            SB_WARMBOOT:       0/      1     0%
 
 Vamos a por la decodificación. Lo primero es ponerla en marcha en la simulación. Ya la tengo PERO he encontrado una discrepancia con la simulación del HADES. La señal de salida `instruction_reg_out` es de tipo wire pero en HADES usa su tipo correcto. Tengo que encontrar qué debo añadir para que se añada más información.... Tengo que revisar los parámetros de compilación en la simulación...
 
+ok, ya está solucionado. Tenía que añadir el flag `--trace-structs`. Ahora sí que puedo ver todas las estructuras
+
 ## TODO
 * Hacer programa "hola mundo" para encender un led
 
