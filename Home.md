@@ -2342,6 +2342,8 @@ El contador de programa y las instrucciones (solo las partes bajas) se sacan por
 
 Voy a utilizar la señal de reset negada, la que llega del bit 5 del contador para alimentar un contador unario que a su salida hace que se capture el valor del PC
 
+Este método ha funcionado, y he podido ver los 4 primeros valores de las instrucciones: OK!!!! La etapa de fetch en principio la tengo funcionando!!!
+
 ## TODO
 * Etapa de Fetch!
 
