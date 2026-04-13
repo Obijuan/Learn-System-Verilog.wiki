@@ -2377,6 +2377,8 @@ Info:                  SB_GB:       5/      8    62%
 Info:           ICESTORM_PLL:       0/      2     0%
 Info:            SB_WARMBOOT:       0/      1     0%
 ```
+## 26-Decode
+
 
 
 ## TODO
