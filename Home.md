@@ -2352,10 +2352,24 @@ Otra cosa importante es unificar la simulación con la síntesis, para no tener 
 
 La idea es meter en el fichero mcu.sv el diseño actual (o las pruebas), pero el código que vale tanto para simular como para síntesis. Luego se hacen 2 entidades top que instancian mcu. Una es solo para simulacion y la otra para síntesis. Normalmente yo trabajaré dentro de mcu, por lo que los cambios aplicarán a ambos ecosistemas. Este es el proposito del ejemplo 23
 
+OK... ya lo tengo todo metido en mcu: el mismo ejemplo que el anterior. Funciona en simulación y en síntesis. Como voy paso a paso, lo dejo así y pasamos al siguiente ejemplo donde intentamos ejecutar paso a paso
+
+## 24-Fetch-mcu2
+
+El objetivo es que se ejecute una instrucción cada vez que se pulse SW1. Esto permite estar 100% seguros que la etapa fetch funciona, y además dejo la infraestructura lista para facilitar las pruebas del resto de etapas
+
 ## TODO
-* Etapa de Fetch!
+* Entrada de pulsador SW1 con sincronizacion
+* Antirrebotes para SW1
+* Detección de flanco de subida para SW1
+* Fetch: Ejecución paso a paso...
+* Hacer programa "hola mundo" para encender un led
 
 ## TODO2
+* Etapa decode
+* Etapa mem
+* Etapa ejecucion
+* Etapa writeback
 * wishbone: Timer!
 * wishbone: Segments!
 * wishbone: VGA!
