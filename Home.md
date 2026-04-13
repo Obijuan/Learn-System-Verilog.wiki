@@ -2396,6 +2396,9 @@ Info:                  SB_GB:       6/      8    75%
 Info:           ICESTORM_PLL:       0/      2     0%
 Info:            SB_WARMBOOT:       0/      1     0%
 ```
+SIIIII! Ha funcionado! Tengo que comprobarlo mejor y hacer más pruebas, pero a primera vista va bien!!  
+Lo siguiente que tengo que hacer es que salga el código de la instrucción al principio, y no tras la pulsación de sw1 dos veces. Además de meter un programa con más instrucciones para vericar el funcionamiento
+
 
 ## TODO
 * Hacer programa "hola mundo" para encender un led
