@@ -2644,7 +2644,7 @@ SIIIII!!! Lo tengo!!!! Comienza mostrando la primera instrucción! Basta con mir
 
 ## 27-Exe
 
-Vamos a por la etapa de ejecución!!!
+Vamos a por la etapa de ejecución!!! Para comprobar que funciona en síntesis voy a comprobar la salida **rd_data_out** que contiene el resultado de la operación aritmética hecha. Puede ser un valor o una dirección (caso de instrucciones load). Necesito un programa de prueba sencillo, que haga diferentes operaciones (y sin riesgos de datos)
 
 ## TODO
 * Hacer programa "hola mundo" para encender un led
