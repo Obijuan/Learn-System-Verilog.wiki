@@ -2759,8 +2759,11 @@ Es el momento de hacer un store en los leds... a ver qué pasa... Los leds se en
 
 En la simulación está funcionando... Los leds se apagan!! Vamos a la síntesis... Si... parece que ha funcionado aunque hay cosas que no entiendo... bueno.. Creo que lo mejor será terminar el micro, y luego hacer las pruebas
 
+## 29-Writeback
+
+Vamos a por la última etapa...
+
 ## TODO
-* Etapa mem: Encender un led!!!!!!
 * Etapa writeback
 * wishbone: Timer!
 * wishbone: Segments!
