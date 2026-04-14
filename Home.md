@@ -2759,11 +2759,7 @@ Es el momento de hacer un store en los leds... a ver qué pasa...
 
 
 
-
-
 ## TODO
-* Etapa mem: Prueba de load
-* Etapa mem: Prueba de store
 * Etapa mem: Encender un led!!!!!!
 * Etapa writeback
 * wishbone: Timer!
