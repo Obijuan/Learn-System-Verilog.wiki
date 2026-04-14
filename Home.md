@@ -2406,10 +2406,12 @@ Para probar la etapa de decodificación en síntesis he hecho este programa:
 * **Fichero**: test-synth-01-decode.s
 
 ```asm
+#-- Punto de entrada del programa de prueba
 .global __reset
 __reset:
-    lui x1, 0x40    #-- op=0
+    #-- Se pone primero para ver algo en los leds (op=1)
     auipc x2, 0x41  #-- op=1
+    lui x1, 0x40    #-- op=0
     jal x3, etiq1   #-- op=2
 
 etiq1:
@@ -2472,6 +2474,7 @@ etiq7:
     wfi                        #-- op=48
 
 inf: j inf
+
 
 ```
 
