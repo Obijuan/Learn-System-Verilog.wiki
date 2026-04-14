@@ -2695,6 +2695,9 @@ Info:           ICESTORM_PLL:       0/      2     0%
 Info:            SB_WARMBOOT:       0/      1     0%
 ```
 
+OK... FUNCIONA!! pero estoy ya muy al limite... en fin.... no se si entrará la siguiente etapa
+Voy a intentar solucionar el problema que hay, que empieza la instrucción en la dirección 04, en vez de 0x00... a ver si lo consigo "alinear"
+
 ## TODO
 * Hacer programa "hola mundo" para encender un led
 
