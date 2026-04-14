@@ -2660,6 +2660,7 @@ Info:           ICESTORM_PLL:       0/      2     0%
 Info:            SB_WARMBOOT:       0/      1     0%
 ```
 
+Y esta primera prueba en síntesis ha funcionado! He visto los códigos de operación correctos. Voy a repetir el experimento pero mostrando los resultados de las operaciones
 
 
 ## TODO
