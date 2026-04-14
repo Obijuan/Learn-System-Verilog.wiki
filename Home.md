@@ -2646,6 +2646,8 @@ SIIIII!!! Lo tengo!!!! Comienza mostrando la primera instrucción! Basta con mir
 
 Vamos a por la etapa de ejecución!!! Para comprobar que funciona en síntesis voy a comprobar la salida **rd_data_out** que contiene el resultado de la operación aritmética hecha. Puede ser un valor o una dirección (caso de instrucciones load). Necesito un programa de prueba sencillo, que haga diferentes operaciones (y sin riesgos de datos)
 
+Ya tengo una primera simulación, similar a la de decode: se muestra en los leds virtuales el contador de programa de el codigo de la operación. Se comporta igual que la prueba anterior, pero ahora aplicado a la ejecución. Simulación ok!
+
 ## TODO
 * Hacer programa "hola mundo" para encender un led
 
