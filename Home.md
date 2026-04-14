@@ -2703,10 +2703,9 @@ Bueno, doy por validada la etapa de memoria. Pero voy a seguir haciendo pruebas.
 Es el momento de hacer una prueba de load y store!
 
 ## TODO
-* Hacer programa "hola mundo" para encender un led
-
-## TODO2
-* Etapa mem
+* Etapa mem: Prueba de load
+* Etapa mem: Prueba de store
+* Etapa mem: Encender un led!!!!!!
 * Etapa writeback
 * wishbone: Timer!
 * wishbone: Segments!
