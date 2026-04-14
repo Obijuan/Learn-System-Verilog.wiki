@@ -2728,6 +2728,33 @@ En la síntesis, cuando se llega al pc=0x4_0004, se lee correctamente 0x0004_00B
 
 Ahora voy a probar el store. En sumulación funciona. Guardo el valor 0x4_00A0 en la dirección 0x4_00A0. Luego se lee. En simulación funciona. Voy a probar en síntesis....Si. Funciona. La cosa concuerda
 
+Este es el programa probado:
+
+* **Fichero**: test-synth-04-mem-store.s
+
+```asm
+.global __reset
+__reset:
+
+    #-- Pruebas de store
+    #-- Se almacena el valor 0x40A0 en la direccion 0x40A0
+                       #-- Res
+    lui x1, 0x40       #-- x1 = 0x4_0000
+    addi x2, x1, 0xA0  #-- x2 = 0x4_00A0
+    sw x2, 0(x2)       #-- x2 = 000400b7
+
+    nop
+    nop
+
+    lui x1, 0x40       #-- x1 = 0x4_0000
+    addi x2, x1, 0xA0  #-- x2 = 0x4_00A0
+    lw x3, 0(x2)       #-- x3 = 0x4_00A0
+
+
+inf: j inf
+
+```
+
 Es el momento de hacer un store en los leds... a ver qué pasa...
 
 
