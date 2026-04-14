@@ -2726,7 +2726,9 @@ inf: j inf
 
 En la síntesis, cuando se llega al pc=0x4_0004, se lee correctamente 0x0004_00B7 (en los leds se muestra el B7)
 
-Ahora voy a probar el store. En sumulación funciona. Guardo el valor 0x4_00A0 en la dirección 0x4_00A0. Luego se lee. En simulación funciona. Voy a probar en síntesis....
+Ahora voy a probar el store. En sumulación funciona. Guardo el valor 0x4_00A0 en la dirección 0x4_00A0. Luego se lee. En simulación funciona. Voy a probar en síntesis....Si. Funciona. La cosa concuerda
+
+Es el momento de hacer un store en los leds... a ver qué pasa...
 
 
 
