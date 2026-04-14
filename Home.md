@@ -2648,6 +2648,20 @@ Vamos a por la etapa de ejecución!!! Para comprobar que funciona en síntesis v
 
 Ya tengo una primera simulación, similar a la de decode: se muestra en los leds virtuales el contador de programa de el codigo de la operación. Se comporta igual que la prueba anterior, pero ahora aplicado a la ejecución. Simulación ok!
 
+Ha sintetizado!!!! vaaaamoss!! Pero se nota que ya le cueta un poco... tarda más... y los recursos consumidos han aumentado considerablemente:
+
+```
+Info: Device utilisation:
+Info:            ICESTORM_LC:    1693/   7680    22%
+Info:           ICESTORM_RAM:      25/     32    78%
+Info:                  SB_IO:      19/    256     7%
+Info:                  SB_GB:       7/      8    87%
+Info:           ICESTORM_PLL:       0/      2     0%
+Info:            SB_WARMBOOT:       0/      1     0%
+```
+
+
+
 ## TODO
 * Hacer programa "hola mundo" para encender un led
 
