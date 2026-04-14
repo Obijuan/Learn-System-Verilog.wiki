@@ -2668,7 +2668,20 @@ SIIII! Funciona!!! Perfecto!!! Vamos a por la siguiente fase: Memoria!!!
 
 Esta fase es muy importante porque me permite conectar la cpu a la memoria wishbone, en un bus en condiciones... Además, en esta fase ya se puede hacer store... aunque no tengo claro si la escritura se retrasa al writeback o se hace ahí... si se hace, entonces ya se podría acceder a los leds, aunque para enviar un valor tengo que usar riesgo de datos (porque todavía no se puede guardar nada en los registros)
 
+Ya empiezan los problemas. En simulación ya lo tengo: la primera versión...
 
+Sin embargo en síntesis se me ha puesto al 200% de memoria... su puta madre...
+
+```
+Info: Device utilisation:
+Info:            ICESTORM_LC:    2453/   7680    31%
+Info:           ICESTORM_RAM:      64/     32   200%
+Info:                  SB_IO:      19/    256     7%
+Info:                  SB_GB:       8/      8   100%
+Info:           ICESTORM_PLL:       0/      2     0%
+Info:            SB_WARMBOOT:       0/      1     0%
+```
+Por la razón que sea, está usando mucha memoria para sintetizar partes... Voy a reducir la memoria...
 
 ## TODO
 * Hacer programa "hola mundo" para encender un led
