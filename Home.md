@@ -2536,7 +2536,7 @@ También se genera el fichero ejecutable binario, que se puede ver con `hd`:
 
 Y también se genera el fichero desensamblado:
 
-```
+```asm
 test-synth-01-decode.elf:     file format elf32-littleriscv
 
 SYMBOL TABLE:
