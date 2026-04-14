@@ -2757,7 +2757,7 @@ inf: j inf
 
 Es el momento de hacer un store en los leds... a ver qué pasa... Los leds se encuentran en la dirección 0x8_0000. Lo primero es instanciar el wishbone de leds. Luego para realizar las pruebas tengo que modificar ese wishbone porque sólo puedo, de momento, escribir el valor 0x8000. Puedo hacer que los leds estén encendidos por defecto y que se apaguen con el estore
 
-En la simulación está funcionando... Los leds se apagan!! Vamos a la síntesis...
+En la simulación está funcionando... Los leds se apagan!! Vamos a la síntesis... Si... parece que ha funcionado aunque hay cosas que no entiendo... bueno.. Creo que lo mejor será terminar el micro, y luego hacer las pruebas
 
 ## TODO
 * Etapa mem: Encender un led!!!!!!
