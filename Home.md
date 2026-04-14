@@ -2755,7 +2755,7 @@ inf: j inf
 
 ```
 
-Es el momento de hacer un store en los leds... a ver qué pasa...
+Es el momento de hacer un store en los leds... a ver qué pasa... Los leds se encuentran en la dirección 0x8_0000. Lo primero es instanciar el wishbone de leds. Luego para realizar las pruebas tengo que modificar ese wishbone porque sólo puedo, de momento, escribir el valor 0x8000. Puedo hacer que los leds estén encendidos por defecto y que se apaguen con el estore
 
 
 
