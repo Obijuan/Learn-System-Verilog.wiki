@@ -2698,6 +2698,8 @@ Info:            SB_WARMBOOT:       0/      1     0%
 OK... FUNCIONA!! pero estoy ya muy al limite... en fin.... no se si entrará la siguiente etapa
 Voy a intentar solucionar el problema que hay, que empieza la instrucción en la dirección 04, en vez de 0x00... a ver si lo consigo "alinear"
 
+Bueno, doy por validada la etapa de memoria. Pero voy a seguir haciendo pruebas. La siguiente es mostrar el valor del registro destino, igual que con el ejemplo anterior. Se debería mostrar sin problemas. Vamos a comprobarlo
+
 ## TODO
 * Hacer programa "hola mundo" para encender un led
 
