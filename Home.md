@@ -2683,6 +2683,18 @@ Info:            SB_WARMBOOT:       0/      1     0%
 ```
 Por la razón que sea, está usando mucha memoria para sintetizar partes... Voy a reducir la memoria...
 
+He conseguido que sintetice, pero ahora el tamaño de ram es de 11bits: 2**11 = 2048K instrucciones
+
+```
+Info: Device utilisation:
+Info:            ICESTORM_LC:    2389/   7680    31%
+Info:           ICESTORM_RAM:      32/     32   100%
+Info:                  SB_IO:      19/    256     7%
+Info:                  SB_GB:       8/      8   100%
+Info:           ICESTORM_PLL:       0/      2     0%
+Info:            SB_WARMBOOT:       0/      1     0%
+```
+
 ## TODO
 * Hacer programa "hola mundo" para encender un led
 
