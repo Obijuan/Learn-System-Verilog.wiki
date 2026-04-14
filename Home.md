@@ -2640,13 +2640,18 @@ Disassembly of section .text:
 
 Voy a intentar modificar el circuito de pruebas para que en los leds aparezca la primera instrucción, ya que inicialmente sale el valor 0x12. Tras apretar el botón ya sale el 0x1
 
+SIIIII!!! Lo tengo!!!! Comienza mostrando la primera instrucción! Basta con mirar la señal de status_forwards_in que llega de fetch. Cuando es válid estonces ya podemos pasar al estado E0 del autómata para parar el pipeline y mostrarlo en los leds. Funciona muy bien. Etapa de decodificación sintetizada!!
+
+## 27-Exe
+
+Vamos a por la etapa de ejecución!!!
+
 ## TODO
 * Hacer programa "hola mundo" para encender un led
 
 ## TODO2
-* Etapa decode
-* Etapa mem
 * Etapa ejecucion
+* Etapa mem
 * Etapa writeback
 * wishbone: Timer!
 * wishbone: Segments!
