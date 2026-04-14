@@ -2474,9 +2474,171 @@ etiq7:
     wfi                        #-- op=48
 
 inf: j inf
+```
 
+Tiene la particularidad de que las instrucciones están ordenadas por su código en la decodificación. Salvo el primero, que en vez de la instrucción con código 0 se empieza por la que tiene código 1 para ver algo en los leds
+
+Al probarlo en síntesis se puede ver en los leds cómo aparecen los códigos ordenados en los leds (salvo el primero). Es como un contador. Con esto verificamos que la etapa ha sintetizado bien y que está funcionando
+
+Para ensamblar ejecutamos: `./asm.sh test-synth-01-decode`
+
+```bash
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/26-decode$ ./asm.sh test-synth-01-decode
+
+• Ensamblando:
+/opt/riscv32i/lib/gcc/riscv32-unknown-elf/12.2.0/../../../../riscv32-unknown-elf/bin/ld: warning: test-synth-01-decode.elf has a LOAD segment with RWX permissions
+
+• Desensamblado: test-synth-01-decode.dis
+• Ejecutable binario: test-synth-01-decode.bin
+• Ejecutable verilog: test-synth-01-decode.mem
+
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/26-decode$ 
+```
+
+Esto genera el fichero final **test-synth-01-decode.mem** que contiene las instrucciones en código máquina:
+
+```verilog
+@00000000
+00041117 000400B7 004001EF 00028267 
+00730263 00941263 00B54463 00D65463 
+00F76463 01187263 04298903 044A9A03 
+050BAB03 060CCC03 070DDD03 09CE8023 
+09EF9823 0BF02023 0A110093 0A222193 
+0A333293 0A444393 0A556493 0A667593 
+00171693 00285793 40395893 015A09B3 
+418B8B33 01BD1CB3 01EEAE33 000FBFB3 
+003140B3 0062D233 409453B3 00C5E533 
+00F776B3 0FF0000F 0000100F 00000073 
+00100073 34089873 3409A973 340ABA73 
+34085B73 3408EBF3 34097C73 30200073 
+10500073 0000006F 
+```
+También se genera el fichero ejecutable binario, que se puede ver con `hd`:
+
+```bash
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/26-decode$ hd test-synth-01-decode.bin 
+00000000  17 11 04 00 b7 00 04 00  ef 01 40 00 67 82 02 00  |..........@.g...|
+00000010  63 02 73 00 63 12 94 00  63 44 b5 00 63 54 d6 00  |c.s.c...cD..cT..|
+00000020  63 64 f7 00 63 72 18 01  03 89 29 04 03 9a 4a 04  |cd..cr....)...J.|
+00000030  03 ab 0b 05 03 cc 0c 06  03 dd 0d 07 23 80 ce 09  |............#...|
+00000040  23 98 ef 09 23 20 f0 0b  93 00 11 0a 93 21 22 0a  |#...# .......!".|
+00000050  93 32 33 0a 93 43 44 0a  93 64 55 0a 93 75 66 0a  |.23..CD..dU..uf.|
+00000060  93 16 17 00 93 57 28 00  93 58 39 40 b3 09 5a 01  |.....W(..X9@..Z.|
+00000070  33 8b 8b 41 b3 1c bd 01  33 ae ee 01 b3 bf 0f 00  |3..A....3.......|
+00000080  b3 40 31 00 33 d2 62 00  b3 53 94 40 33 e5 c5 00  |.@1.3.b..S.@3...|
+00000090  b3 76 f7 00 0f 00 f0 0f  0f 10 00 00 73 00 00 00  |.v..........s...|
+000000a0  73 00 10 00 73 98 08 34  73 a9 09 34 73 ba 0a 34  |s...s..4s..4s..4|
+000000b0  73 5b 08 34 f3 eb 08 34  73 7c 09 34 73 00 20 30  |s[.4...4s|.4s. 0|
+000000c0  73 00 50 10 6f 00 00 00                           |s.P.o...|
+000000c8
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/26-decode$ 
+```
+
+Y también se genera el fichero desensamblado:
 
 ```
+test-synth-01-decode.elf:     file format elf32-littleriscv
+
+SYMBOL TABLE:
+00047000 l    d  .boot	00000000 .boot
+000400c8 l    d  .rodata	00000000 .rodata
+000400c8 l    d  .sbss	00000000 .sbss
+00040000 l    d  .reset	00000000 .reset
+00040000 l    d  .text	00000000 .text
+000400c8 l    d  .data	00000000 .data
+000400c8 l    d  .sdata	00000000 .sdata
+000400c8 l    d  .bss	00000000 .bss
+00047000 l    d  .reserved	00000000 .reserved
+00000000 l    d  .riscv.attributes	00000000 .riscv.attributes
+00000000 l    df *ABS*	00000000 ccqciqyV.o
+0004000c l       .text	00000000 etiq1
+00040014 l       .text	00000000 etiq2
+00040018 l       .text	00000000 etiq3
+00040020 l       .text	00000000 etiq4
+00040024 l       .text	00000000 etiq5
+00040028 l       .text	00000000 etiq6
+00040028 l       .text	00000000 etiq7
+000400c4 l       .text	00000000 inf
+00047000 g       .boot	00000000 __boot_end
+00040000 g       *ABS*	00000000 __ram_start
+000408c8 g       *ABS*	00000000 __global_pointer$
+00048000 g       *ABS*	00000000 __ram_end
+00040000 g       .text	00000000 __reset
+00047000 g       .boot	00000000 __boot_start
+00040000 g       *ABS*	00000000 __boot_load
+
+
+
+Disassembly of section .text:
+
+00040000 <__reset>:
+   40000:	00041117          	auipc	sp,0x41
+   40004:	000400b7          	lui	ra,0x40
+   40008:	004001ef          	jal	gp,4000c <etiq1>
+
+0004000c <etiq1>:
+   4000c:	00028267          	jalr	tp,t0
+   40010:	00730263          	beq	t1,t2,40014 <etiq2>
+
+00040014 <etiq2>:
+   40014:	00941263          	bne	s0,s1,40018 <etiq3>
+
+00040018 <etiq3>:
+   40018:	00b54463          	blt	a0,a1,40020 <etiq4>
+   4001c:	00d65463          	bge	a2,a3,40024 <etiq5>
+
+00040020 <etiq4>:
+   40020:	00f76463          	bltu	a4,a5,40028 <etiq6>
+
+00040024 <etiq5>:
+   40024:	01187263          	bgeu	a6,a7,40028 <etiq6>
+
+00040028 <etiq6>:
+   40028:	04298903          	lb	s2,66(s3)
+   4002c:	044a9a03          	lh	s4,68(s5)
+   40030:	050bab03          	lw	s6,80(s7)
+   40034:	060ccc03          	lbu	s8,96(s9)
+   40038:	070ddd03          	lhu	s10,112(s11)
+   4003c:	09ce8023          	sb	t3,128(t4)
+   40040:	09ef9823          	sh	t5,144(t6)
+   40044:	0bf02023          	sw	t6,160(zero) # a0 <__reset-0x3ff60>
+   40048:	0a110093          	addi	ra,sp,161 # 810a1 <__ram_end+0x390a1>
+   4004c:	0a222193          	slti	gp,tp,162
+   40050:	0a333293          	sltiu	t0,t1,163
+   40054:	0a444393          	xori	t2,s0,164
+   40058:	0a556493          	ori	s1,a0,165
+   4005c:	0a667593          	andi	a1,a2,166
+   40060:	00171693          	slli	a3,a4,0x1
+   40064:	00285793          	srli	a5,a6,0x2
+   40068:	40395893          	srai	a7,s2,0x3
+   4006c:	015a09b3          	add	s3,s4,s5
+   40070:	418b8b33          	sub	s6,s7,s8
+   40074:	01bd1cb3          	sll	s9,s10,s11
+   40078:	01eeae33          	slt	t3,t4,t5
+   4007c:	000fbfb3          	sltu	t6,t6,zero
+   40080:	003140b3          	xor	ra,sp,gp
+   40084:	0062d233          	srl	tp,t0,t1
+   40088:	409453b3          	sra	t2,s0,s1
+   4008c:	00c5e533          	or	a0,a1,a2
+   40090:	00f776b3          	and	a3,a4,a5
+   40094:	0ff0000f          	fence
+   40098:	0000100f          	fence.i
+   4009c:	00000073          	ecall
+   400a0:	00100073          	ebreak
+   400a4:	34089873          	csrrw	a6,mscratch,a7
+   400a8:	3409a973          	csrrs	s2,mscratch,s3
+   400ac:	340aba73          	csrrc	s4,mscratch,s5
+   400b0:	34085b73          	csrrwi	s6,mscratch,16
+   400b4:	3408ebf3          	csrrsi	s7,mscratch,17
+   400b8:	34097c73          	csrrci	s8,mscratch,18
+   400bc:	30200073          	mret
+   400c0:	10500073          	wfi
+
+000400c4 <inf>:
+   400c4:	0000006f          	j	400c4 <inf>
+```
+
+Voy a intentar modificar el circuito de pruebas para que en los leds aparezca la primera instrucción, ya que inicialmente sale el valor 0x12. Tras apretar el botón ya sale el 0x1
 
 ## TODO
 * Hacer programa "hola mundo" para encender un led
