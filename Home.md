@@ -2662,6 +2662,13 @@ Info:            SB_WARMBOOT:       0/      1     0%
 
 Y esta primera prueba en síntesis ha funcionado! He visto los códigos de operación correctos. Voy a repetir el experimento pero mostrando los resultados de las operaciones
 
+SIIII! Funciona!!! Perfecto!!! Vamos a por la siguiente fase: Memoria!!!
+
+## 28-Mem
+
+Esta fase es muy importante porque me permite conectar la cpu a la memoria wishbone, en un bus en condiciones... Además, en esta fase ya se puede hacer store... aunque no tengo claro si la escritura se retrasa al writeback o se hace ahí... si se hace, entonces ya se podría acceder a los leds, aunque para enviar un valor tengo que usar riesgo de datos (porque todavía no se puede guardar nada en los registros)
+
+
 
 ## TODO
 * Hacer programa "hola mundo" para encender un led
