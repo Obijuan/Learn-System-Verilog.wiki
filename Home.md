@@ -2687,7 +2687,6 @@ Por la razón que sea, está usando mucha memoria para sintetizar partes... Voy 
 * Hacer programa "hola mundo" para encender un led
 
 ## TODO2
-* Etapa ejecucion
 * Etapa mem
 * Etapa writeback
 * wishbone: Timer!
