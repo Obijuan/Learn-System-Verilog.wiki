@@ -3048,6 +3048,76 @@ Con este programa tenemos nuestra primera rutina! y funciona!! jal/ret validados
 Voy a poner en marcha la pila...   
 Estoy teniendo problemas!!! las subrutinas hoja funcionan... PERO cuando meto la pila la cosa deja de funcionar...
 
+Este es el programa que estoy usando:
+
+```asm
+#-- Direccion de los LEDs
+.equ LEDS, 0x200000
+
+#-- Valores para las pausas
+#-- Valores magicos calculados a partir de esta ecuacion
+#--  Tiempo = ( CiclosPorIteracion ∗ Iteraciones ) / 12 Mhz
+#-- La rutina usada tarda 3 ciclos por iteracción y tiene N iteraciones
+#-- Tiempo = (3 * N)/12 Mhz --> N = (12_000_000*Tiempo)/3 
+.equ _100ms, 0x61a80
+.equ _200ms, _100ms * 2
+.equ _250ms, 0xF4240
+.equ _500ms, _250ms * 2
+.equ _1s, _250ms * 4
+
+#----------------------------
+#-- LED PARPADEANTE
+#----------------------------
+#-- Pausa a realizar
+.equ PAUSA, _100ms
+
+.global __reset
+__reset:
+
+    #-- Inicializar la pila
+    li sp, 0x40400
+
+    #-- s0: Direccion de los LEDs
+    li s0, LEDS
+
+    #-- LEDs = 1
+    li t0, 1
+    sw t0, (s0)
+
+    #-- Llamar al nivel 1
+    jal nivel1
+
+    #-- Imprmir valor final
+    li t0, 0x1F
+    sw t0, (s0)
+
+inf:    j inf
+
+
+ nivel1:
+    addi sp, sp, -16
+    sw ra, 12(sp)
+
+    li t0, 3
+    sw t0, (s0)
+
+    jal nivel2
+
+    li t0, 0x0F
+    sw t0, (s0)
+
+    lw ra, 12(sp)
+    #addi sp, sp, 16
+    ret
+
+ nivel2:
+    li t0, 7
+    sw t0, (s0)
+    ret
+```
+
+Por las pruebas que he hecho, parece que el programa se queda en la instrucción `lw ra, 12(sp)`. O bien el sw en la RAM NO ha funcionado, o bien el lw.... Así que voy a empezar a hacer programas de prueba para comprobar load y store de manera aislada
+
 ## TODO
 * wishbone: Timer!
 * wishbone: Segments!
