@@ -2790,7 +2790,8 @@ Este es el resultado de la simulación:
 
 ![](https://github.com/Obijuan/Learn-System-Verilog/blob/main/wiki/log/images/2026-04-17-img01-sim.png)  
 
-Podemos comprobar cómo aparece el valor 0xAA en el puerto de los leds (leds0)
+Podemos comprobar cómo aparece el valor 0xAA en el puerto de los leds (leds0)  
+Ahora llega el momento de la verdad... pasamos a la síntesis...
 
 ## TODO
 * Etapa writeback
