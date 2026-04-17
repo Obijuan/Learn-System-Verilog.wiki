@@ -2838,8 +2838,27 @@ Warning: Wire top.\u_mcu.u_writeback.is_load_fault is used but has no driver
 
 Cuando ocurren estas cosas estamos ante algo problemático... ¡El infierno de las FPGAs! En la simulación la cosa funciona... pero luego en la síntesis no. Lo que voy a intentar es primero localizar estos warnings y eliminarlos. Y en función de lo que salga ya veremos cómo proceder
 
+SIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII!!! VAMOS!!!!!!!
+Joder...... ahora sí!!!!!!!! Ya ha sintetizado y se han encendido los LEDS!!!!!!!! Brutal!!!!!!
+
+Estos son los recursos utilizados:
+
+```
+Info: Device utilisation:
+Info:            ICESTORM_LC:    6919/   7680    90%
+Info:           ICESTORM_RAM:      32/     32   100%
+Info:                  SB_IO:      19/    256     7%
+Info:                  SB_GB:       8/      8   100%
+Info:           ICESTORM_PLL:       0/      2     0%
+Info:            SB_WARMBOOT:       0/      1     0%
+```
+
+La síntesis ha tardado bastante más tiempo... claro, ahora el rutado se complica. Y como estamos al 90%... Lo que me preocupa es que posiblemente no haya espacio para la uart ni el timer... Pero una vez que me funcione todo y tenga los programas de test, comenzamos la optimización, que yo creo que hay mucho que se puede optimizar
+
+
+
+
 ## TODO
-* Etapa writeback
 * wishbone: Timer!
 * wishbone: Segments!
 * wishbone: VGA!
