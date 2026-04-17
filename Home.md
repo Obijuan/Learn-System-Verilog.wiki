@@ -2917,6 +2917,67 @@ El efecto iceberg!!!
 
 ![](https://github.com/Obijuan/Learn-System-Verilog/blob/main/wiki/log/images/2026-04-17-img03-ledon-iceberg.svg)  
 
+En este segundo ejemplo de prueba el LED se enciende durante un segundo aproximadamente y luego se apaga:
+
+```asm
+#-- Direccion de los LEDs
+.equ LEDS, 0x200000
+
+#-- Valores para las pausas
+.equ _200ms, 0xC3500
+.equ _250ms, 0xF4240
+.equ _500ms, _250ms * 2
+.equ _1s, _250ms * 4
+
+.global __reset
+__reset:
+
+    #-- s0: Direccion de los LEDs
+    li s0, LEDS
+
+    #-- Encender led
+    li t0, 1
+    sw t0, (s0)
+
+    #-- Realizar una pausa
+    li t1, _1s
+loop:
+    beq t1,zero, cont
+    addi t1, t1, -1
+    j loop
+
+
+    #-- Apagar LED
+cont:
+    sw zero, (s0)
+
+    #-- STOP!
+inf: j inf
+```
+
+Los valores mágicos para realizar la pausa se han calculado así. El tiempo que tarda el bucle (N iteracciones) es igual al número de ciclos en cada iteración dividido por la frecuencia (en hz):
+
+$$Tiempo = (Ciclos_por_iteracion * N) / 12Mhz$$
+
+El número de ciclos por iteración es aproximadamente de 3 ciclos, suponiendo 1 ciclo por instrucción. No es cierto, por hay burbujas. El tiempo exacto lo calcularemos más adelante, cuando esté validado el procesador con más ejemplos. De momentos nos vale con algo aproximado. Como en el bucle hay 3 intrucciones, tenemos que la ecuación queda así:
+
+$$Tiempo = 3N / 12000000$$
+
+De aquí despejamos N (El número de iteracciones):
+
+$$N = Tiempo(s)*12000000(hz)/3 $$
+
+Así, para tener un retardo de 250ms, tenemos que:
+
+$$N = 0.250 * 12000000 / 3 = 1000000 = 0xf4240$$
+
+El programa lo sintetizamos y funciona perfectamente! ¡El micro va funcionando!
+
+## Blinky
+
+Es el momento de hacer el blinky!!!!
+
+
 
 ## TODO
 * wishbone: Timer!
