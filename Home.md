@@ -2883,6 +2883,29 @@ Resumen:
 * Frecuencia máxima: 28.38 MHz
 * Tiempo síntesis: 1m y 40s
 
+Voy a empezar a preparar programas para probar el RISCV. Empezamos por un programa para encender un LED, que es la versión simplificada del envío del patrón 0xAA
+
+```asm
+#-- Direccion de los LEDs
+.equ LEDS, 0x200000
+
+.global __reset
+__reset:
+
+    #-- s0: Direccion de los LEDs
+    li s0, LEDS
+
+    #-- Encender led
+    li t0, 1
+    sw t0, (s0)
+
+    #-- STOP!
+inf: j inf
+```
+
+Este es el resultado:
+
+
 
 
 ## TODO
