@@ -3118,6 +3118,46 @@ inf:    j inf
 
 Por las pruebas que he hecho, parece que el programa se queda en la instrucción `lw ra, 12(sp)`. O bien el sw en la RAM NO ha funcionado, o bien el lw.... Así que voy a empezar a hacer programas de prueba para comprobar load y store de manera aislada
 
+## test-05-lw.s
+
+Vamos a probar la lectura de variables en memoria. Este programa lee una variable de 8 bits y la manda a los leds:
+
+```asm
+.macro halt
+    j .
+.endm
+
+
+#-- Direccion de los LEDs
+.equ LEDS, 0x200000
+
+.global __reset
+__reset:
+
+   #-- S0 -> Direccion de los leds
+   li s0, LEDS
+
+   #-- Leer variable
+   la s1, var
+   lw t0, (s1)  
+
+   #-- Enviar variable a los leds
+   sw t0, (s0)
+
+   #-- STOP
+   halt
+
+
+
+   .align 4
+var:
+    .word 0xC3
+```
+
+Ha funcionado perfectamente. Por tanto, la lectura de variables, al menos de 8 bits, parece que funciona bien... Voy a visualizar en los leds un número de 32 bits, mostrando sus 4 bytes separados por 1 segundo. A ver qué pasa...
+
+
+
 ## TODO
 * wishbone: Timer!
 * wishbone: Segments!
