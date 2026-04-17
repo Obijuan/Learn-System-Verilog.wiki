@@ -2767,7 +2767,30 @@ Vamos a por la última etapa...
 
 ## 29-Writeback
 
-Seguimos con la simulación de la etapa de writeback...
+Seguimos con la simulación de la etapa de writeback... Simulación lista!!!
+Este es el programa de prueba que estoy usando: Enviar el valor 0xAA al puerto de leds:
+
+* **Fichero**: test-synth-06-wb-led.s
+
+```asm
+.global __reset
+__reset:
+
+    #-- Escritura en los LEDs
+    #-- Estan en la direccion 0x20_0000  (que es la 0x8_0000) de palabra
+    #-- Se escribe el valor 0xAA
+    lui x1, 0x200
+    addi x2, x0, 0xAA
+    sw x2, 0(x1)
+
+inf: j inf
+```
+
+Este es el resultado de la simulación:
+
+![](https://github.com/Obijuan/Learn-System-Verilog/blob/main/wiki/log/images/2026-04-17-img01-sim.png)  
+
+Podemos comprobar cómo aparece el valor 0xAA en el puerto de los leds (leds0)
 
 ## TODO
 * Etapa writeback
