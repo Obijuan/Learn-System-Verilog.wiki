@@ -2907,6 +2907,8 @@ Este es el resultado:
 
 ![](https://github.com/Obijuan/Learn-System-Verilog/blob/main/wiki/log/images/2026-04-17-img02-ledon-alhambra-ii.png)  
 
+Un simple led encendido. Un insignificante led verde... pero tras este inocente led hay un RISCV RV32I segmentado, con interrupciones y registro de control implementados. Un total de 49 instrucciones
+
 
 
 
