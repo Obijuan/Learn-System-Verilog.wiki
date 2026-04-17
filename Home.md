@@ -2793,6 +2793,51 @@ Este es el resultado de la simulación:
 Podemos comprobar cómo aparece el valor 0xAA en el puerto de los leds (leds0)  
 Ahora llega el momento de la verdad... pasamos a la síntesis...
 
+Tras arreglar algunos errores debido fundamentalmente a que se usan cables antes de declararlos, ya pasa la síntesis:
+
+```bash
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/29-writeback$ ./build.sh 
+Top level design units:
+    posedge_detector
+    top
+
+Build succeeded: 0 errors, 0 warnings
+```
+
+Sin embargo salen warnings en el place&route, y la síntesis se hace de manera incorrecta: Se eliminan muchos recursos y NO hay memoria...
+
+Esto son los recursos que salen:
+
+```
+Info: Device utilisation:
+Info:            ICESTORM_LC:       2/   7680     0%
+Info:           ICESTORM_RAM:       0/     32     0%
+Info:                  SB_IO:      19/    256     7%
+Info:                  SB_GB:       0/      8     0%
+Info:           ICESTORM_PLL:       0/      2     0%
+Info:            SB_WARMBOOT:       0/      1     0%
+```
+
+Estos son algunos de los warnings que aparecen:
+
+```
+Warning: Wire top.\D7 is used but has no driver.
+Warning: Wire top.\D6 is used but has no driver.
+Warning: Wire top.\D5 is used but has no driver.
+Warning: Wire top.\D4 is used but has no driver.
+Warning: Wire top.\D3 is used but has no driver.
+Warning: Wire top.\D2 is used but has no driver.
+Warning: Wire top.\D1 is used but has no driver.
+Warning: Wire top.\D0 is used but has no driver.
+Warning: Wire top.\u_mcu.u_writeback.is_ebreak is used but has no driver.
+Warning: Wire top.\u_mcu.u_writeback.is_ecall is used but has no driver.
+Warning: Wire top.\u_mcu.u_writeback.is_store_fault is used but has no driver.
+Warning: Wire top.\u_mcu.u_writeback.is_store_misaligned is used but has no driver.
+Warning: Wire top.\u_mcu.u_writeback.is_load_fault is used but has no driver
+```
+
+Cuando ocurren estas cosas estamos ante algo problemático... ¡El infierno de las FPGAs! En la simulación la cosa funciona... pero luego en la síntesis no. Lo que voy a intentar es primero localizar estos warnings y eliminarlos. Y en función de lo que salga ya veremos cómo proceder
+
 ## TODO
 * Etapa writeback
 * wishbone: Timer!
