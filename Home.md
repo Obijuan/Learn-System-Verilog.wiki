@@ -2855,6 +2855,33 @@ Info:            SB_WARMBOOT:       0/      1     0%
 
 La síntesis ha tardado bastante más tiempo... claro, ahora el rutado se complica. Y como estamos al 90%... Lo que me preocupa es que posiblemente no haya espacio para la uart ni el timer... Pero una vez que me funcione todo y tenga los programas de test, comenzamos la optimización, que yo creo que hay mucho que se puede optimizar
 
+```bash
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/29-writeback$ time ./build.sh 
+Top level design units:
+    top
+
+Build succeeded: 0 errors, 0 warnings
+Info: constrained 'LED0' to bel 'X12/Y0/io1'
+Info: constrained 'LED1' to bel 'X12/Y0/io0'
+Info: constrained 'LED2' to bel 'X11/Y0/io1'
+
+[...]
+
+Info: Program finished normally.
+
+real    1m38.903s
+user    1m40.224s
+sys     0m0.527s
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/29-writeback$
+```
+
+Tarda casi 2 minutos en completar todo el proceso
+
+Resumen:
+
+* Ocupación: 90%
+* Frecuencia máxima: 28.38 MHz
+* Tiempo síntesis: 1m y 40s
 
 
 
