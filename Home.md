@@ -2905,6 +2905,8 @@ inf: j inf
 
 Este es el resultado:
 
+![](https://github.com/Obijuan/Learn-System-Verilog/blob/main/wiki/log/images/2026-04-17-img02-ledon-alhambra-ii.png)  
+
 
 
 
