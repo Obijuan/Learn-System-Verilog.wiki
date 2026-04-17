@@ -3043,6 +3043,10 @@ delay:
 
 Con este programa tenemos nuestra primera rutina! y funciona!! jal/ret validados!!!
 
+## Pila
+
+Voy a poner en marcha la pila...   
+Estoy teniendo problemas!!! las subrutinas hoja funcionan... PERO cuando meto la pila la cosa deja de funcionar...
 
 ## TODO
 * wishbone: Timer!
