@@ -2909,7 +2909,9 @@ Este es el resultado:
 
 Un simple led encendido. Un insignificante led verde... pero tras este inocente led hay un RISCV RV32I segmentado, con interrupciones y registro de control implementados. Un total de 49 instrucciones
 
+El efecto iceberg!!!
 
+![](https://github.com/Obijuan/Learn-System-Verilog/blob/main/wiki/log/images/2026-04-17-img03-ledon-iceberg.svg)  
 
 
 ## TODO
