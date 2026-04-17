@@ -2763,6 +2763,12 @@ En la simulación está funcionando... Los leds se apagan!! Vamos a la síntesis
 
 Vamos a por la última etapa...
 
+# Viernes, 17-Abril-2026
+
+## 29-Writeback
+
+Seguimos con la simulación de la etapa de writeback...
+
 ## TODO
 * Etapa writeback
 * wishbone: Timer!
