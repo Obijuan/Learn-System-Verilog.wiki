@@ -3721,6 +3721,19 @@ Para ver cuánto ocupa se usa este comando:
 
 Sigo implementando los tests... uno a uno... de momento los pasa todos!! :-)
 
+He llegado hasta los tests de la ALU. Luego me quedo ya sin memoria:
+
+```bash
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/29-writeback$ /opt/riscv32i/bin/riscv32-unknown-elf-size -x test-13-ops.elf
+   text    data     bss     dec     hex filename
+  0x704     0x0  0x1000    5892    1704 test-13-ops.elf
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/29-writeback$
+```
+
+El resto de pruebas las pongo en otro fichero
+
+## test-14-ops2
+
 
 
 
