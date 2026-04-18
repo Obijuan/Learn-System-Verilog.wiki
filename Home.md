@@ -3367,6 +3367,51 @@ Voy a simplificar el ejemplo, a ver qué pasa...
 
 ## test-08-sw.s
 
+Este ejemplo de store NO funciona:
+
+```asm
+.macro halt
+    j .
+.endm
+
+
+#-- Direccion de los LEDs
+.equ LEDS, 0x200000
+
+.global __reset
+__reset:
+
+   #-- S0 -> Direccion de los leds
+   li s0, LEDS
+
+   #-- S1 -> Direccion de la variable
+   la s1, var
+
+   #-- Escribir valor en variable
+   li t0, 0x01
+   sw t0, (s1)
+
+   #-- Leer variable
+   lw t1, (s1)  
+
+   #-- Mostrar variable en los leds
+   sw t1, (s0)
+
+   #-- STOP
+   halt
+
+   .align 4
+var:
+    .word 0xFF
+```
+
+El valor 0x01 se escribe en var. Luego se lee var y se manda a los LEDs. El resultado esperado es que se encienda sólo 1 led, pero lo que ocurre es que se encienden todos (es el valor que tiene la variable sin modificar). Conclusión: ¡El store en memoria NO funciona!. 
+
+Tenemos el bug localizado en la instrucción sw: En concreto en el módulo de acceso a memoria: whishbone_ram.sv y memory.sv. Lo tenemos cercado, pero hay que localizarlo!
+
+# Sábado, 18-Abril-2026
+
+## En busca del bug en sw
 
 
 
