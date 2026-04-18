@@ -3576,6 +3576,82 @@ LISTO!!! WOW!! ES MUY RAPIDO!!!!!!!!
 
 Este programa genera una secuencia en los leds, usando la subrutina play_seq. Es la comprobación definitiva de que la pila funciona!. Esta secuencia (u otra generada con la misma funcion) es la que utilizaré para indicar que se han pasado todos los tests unitarios...
 
+## test-11-seq2
+
+Esta es otra secuencia... PERO se ha refactorizado para tener todo en fichero .h y .s que se incluyen. No se hace linkado, de momento. El programa queda así:
+
+```asm
+.include "so.h"
+.include "stack.h"
+.include "delay.h"
+
+#-- Direccion de los LEDs
+.equ LEDS, 0x200000
+
+
+.global __reset
+__reset:
+
+    #-- Inicializar la pila
+    li sp, 0x40800
+
+    #-- s0 -> Direccion de los leds
+    li s0, LEDS
+
+    li a0, 0x5555AAAA  #-- Secuencia
+    li a1, _100ms      #-- Pausa
+    li a2, 3           #-- Repeticiones
+    jal play_seq
+
+    li t0, 0xFF
+    sw t0, (s0)
+
+    #-- STOP
+    halt
+
+
+#----- Dependencias
+.include "delay.s"
+.include "seq.s"
+```
+
+Recuerdo el flujo de trabajo para su generación:
+
+```bash
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/29-writeback$ ./asm2.sh test-11-seq2.s 
+
+• Ensamblando:
+/opt/riscv32i/lib/gcc/riscv32-unknown-elf/12.2.0/../../../../riscv32-unknown-elf/bin/ld: warning: test-11-seq2.elf has a LOAD segment with RWX permissions
+
+• Desensamblado: test-11-seq2.dis
+• Ejecutable binario: test-11-seq2.bin
+• Ejecutable verilog: test-11-seq2.mem
+
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/29-writeback$ ./build2.sh && ./upload2.sh 
+Exito!
+
+empty
+Board default cable overridden with ft2232
+Can't read iSerialNumber field from FTDI: considered as empty string
+Jtag frequency : requested 6.00MHz    -> real 6.00MHz   
+Parse file DONE
+JEDEC ID: 0xef4016
+Detected: Winbond W25Q32 64 sectors size: 32Mb
+00000000 00000000 00000000 00
+start addr: 00000000, end_addr: 00030000
+Erasing: [==================================================] 100.00%
+Done
+Writing: [==================================================] 100.00%
+Done
+Verifying write (May take time)
+Reading: [==================================================] 100.00%
+Done
+Reset and Wait for CDONE:
+Done
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/29-writeback$
+```
+
+
 ## TODO
 * wishbone: Timer!
 * wishbone: Segments!
