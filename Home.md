@@ -3470,6 +3470,11 @@ El problema estaba en la escritura en la memoria, que estaba medio ciclo retrasa
 
 Voy a ir para a trás probando los ejemplos anteriores para asegurarme que no se ha jodido nada...
 
+* ✅Test-09-sw.s
+* ✅Test-08-sw.s
+* ✅test-07-sw.s
+* test-01-ledon.s
+
 ## TODO
 * wishbone: Timer!
 * wishbone: Segments!
