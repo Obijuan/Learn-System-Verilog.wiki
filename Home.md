@@ -3734,6 +3734,7 @@ El resto de pruebas las pongo en otro fichero
 
 ## test-14-ops2
 
+Pasa todos los test!! Los únicos que no se ha probado son los de las interrupciones externas, porque no tengo ningún periférico, todavía, que genere estas interrupciones. Tendría que meter el periférico de `test`, pero de momento como hay poco espacio no lo pongo
 
 
 
