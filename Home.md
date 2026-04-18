@@ -3536,8 +3536,39 @@ inf:    j inf
 
 SIIIIIIIIIIIIIIIIIIIIII!!! Ahora ya funciona!!!!!! YA TENEMOS PILA!!!!!
 
+## Probando icebram
 
+La herramienta icebram permite "inyectar" el contenido de las memorias directamente en el bitstream, evitando el tener que re-sintetizar todo el diseño cada vez que se cambia el firmware. Es muy rápido!
 
+Yo conocía icebram pero hasta ahora NO lo había utilizado. Lo acabo de poner en marcha y estoy muy impresionado!
+
+Para ponerlo en marcha primero hay que generar un fichero de memoria con valores aleatorios. Es lo que utilizará icebram para detectar dónde se encuentra la memoria en el bitstream. Ejecutamos este comando:
+
+```bash
+apio raw -- icebram -g  32 2048 > init.mem
+```
+El 32 indica que la memoria tiene anchura de 32 bits, y que consta de 2048 palabras (de 32-bits)
+
+Ahora sintetizamos el procesador. Este es el proceso largo, que tarda casi 2 minutos:
+
+```bash 
+./build.sh
+```
+
+Esto nos genera el fichero hardware.asc con el bitstream (en ascii). Está en el directorio _build/default
+
+Ahora es cuando viene el nuevo flujo de trabajo (El antiguo se puede seguir usando igual: ./asm.sh, ./build.sh y ./upload.sh)
+
+* Cargamos el Blinky:
+```bash
+./asm2.sh test-03-blinky
+./build2.sh 
+./upload2.sh
+```
+
+¡Y listo! En unos pocos segundos ya lo tenemos!!!!!
+
+Voy a cargar todos los ejemplos que tengo hasta ahora para verificar que funciona perfectamente este nuevo flujo
 
 
 ## TODO
