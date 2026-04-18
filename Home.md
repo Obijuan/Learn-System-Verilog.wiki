@@ -3570,6 +3570,7 @@ Ahora es cuando viene el nuevo flujo de trabajo (El antiguo se puede seguir usan
 
 Voy a cargar todos los ejemplos que tengo hasta ahora para verificar que funciona perfectamente este nuevo flujo
 
+LISTO!!! WOW!! ES MUY RAPIDO!!!!!!!!
 
 ## TODO
 * wishbone: Timer!
