@@ -3736,6 +3736,10 @@ El resto de pruebas las pongo en otro fichero
 
 Pasa todos los test!! Los únicos que no se ha probado son los de las interrupciones externas, porque no tengo ningún periférico, todavía, que genere estas interrupciones. Tendría que meter el periférico de `test`, pero de momento como hay poco espacio no lo pongo
 
+## test-15-forwarding
+
+Vamos a migrar ahora los tests de forwarding: los que se encuentran en el fichero forwarding.s
+
 
 
 ## TODO
