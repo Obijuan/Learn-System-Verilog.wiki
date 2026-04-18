@@ -3707,6 +3707,22 @@ __reset:
 
 He cambiado el encendido de los leds... Ahora se usa el registro gp en vez de s0. Esto rompe los ejemplos anteriores... ¡Cuidado!
 
+## test-13-ops.s
+
+Es el momento de portar el programa de test ops.s del Hades, usado en simulación, para la síntesis...
+Para ver cuánto ocupa se usa este comando:
+
+```
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/29-writeback$ /opt/riscv32i/bin/riscv32-unknown-elf-size -x test-13-ops.elf 
+   text    data     bss     dec     hex filename
+  0x2ec     0x0  0x1000    4844    12ec test-13-ops.elf
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/29-writeback$
+```
+
+Sigo implementando los tests... uno a uno... de momento los pasa todos!! :-)
+
+
+
 
 ## TODO
 * wishbone: Timer!
