@@ -3740,6 +3740,7 @@ Pasa todos los test!! Los únicos que no se ha probado son los de las interrupci
 
 Vamos a migrar ahora los tests de forwarding: los que se encuentran en el fichero forwarding.s
 
+Listo! He creado los programas test-16-forwarding2, test-17-forwarding3 y test-18-forwarding4
 
 
 ## TODO
