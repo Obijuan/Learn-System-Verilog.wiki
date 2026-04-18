@@ -3415,6 +3415,60 @@ Tenemos el bug localizado en la instrucción sw: En concreto en el módulo de ac
 
 Primero vamos a ver qué ocurre en la simulación... y vemos que tampoco funciona. Esto son muy buenas noticias!!! Significa que de momento NO estamos en el infierno de las FPGAs!
 
+Para que sea más fácil encontrar el error moy a modificar el programa anterior para usar registros hardware, en vez de los de la abi:
+
+* **Fichero**: test-09-sw.s
+
+```asm
+.macro halt
+    j .
+.endm
+
+
+#-- Direccion de los LEDs
+.equ LEDS, 0x200000
+
+.global __reset
+__reset:
+
+   #-- x1 -> Direccion de los leds
+   li x1, LEDS
+
+   #-- x2 -> Direccion de la variable
+   la x2, var
+
+   #-- Escribir valor en variable
+   li x3, 0x01
+   xori x0, x0, 0
+   ori x0, x0, 0
+   andi x0, x0, 0
+   sw x3, (x2)
+
+   xori x0, x0, 0
+   ori x0, x0, 0
+   andi x0, x0, 0
+
+   #-- Leer variable
+   lw x4, (x2)  
+
+   #-- Mostrar variable en los leds
+   sw x4, (x1)
+
+   #-- STOP
+   halt
+
+   .align 4
+var:
+    .word 0xFF
+```
+
+Utiliza las instrucciones xori, ori y andi sin operandos para separar partes importantes de la simulación, y asegurarme que no hay riesgos de datos ni otros efectos colaterales que puedan afectar...
+
+VAAAAAAAAMOS!!!!! Este ejemplo ya funciona!!! Es posible que tenga efectos secundarios, por lo que ahora tengo que volver a probar los ejemplos anteriores, pero el sw ya funciona tanto en simulación como en síntesis!!!
+
+El problema estaba en la escritura en la memoria, que estaba medio ciclo retrasada. La señal wen se ponía a uno a la vez que se hacia la escritura. Esto es porque usan relojes diferentes
+
+Voy a ir para a trás probando los ejemplos anteriores para asegurarme que no se ha jodido nada...
 
 ## TODO
 * wishbone: Timer!
