@@ -3572,6 +3572,10 @@ Voy a cargar todos los ejemplos que tengo hasta ahora para verificar que funcion
 
 LISTO!!! WOW!! ES MUY RAPIDO!!!!!!!!
 
+## test-10-seq1
+
+Este programa genera una secuencia en los leds, usando la subrutina play_seq. Es la comprobación definitiva de que la pila funciona!. Esta secuencia (u otra generada con la misma funcion) es la que utilizaré para indicar que se han pasado todos los tests unitarios...
+
 ## TODO
 * wishbone: Timer!
 * wishbone: Segments!
