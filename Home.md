@@ -3413,7 +3413,7 @@ Tenemos el bug localizado en la instrucción sw: En concreto en el módulo de ac
 
 ## En busca del bug en sw
 
-
+Primero vamos a ver qué ocurre en la simulación
 
 ## TODO
 * wishbone: Timer!
