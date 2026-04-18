@@ -3474,11 +3474,11 @@ Voy a ir para a trás probando los ejemplos anteriores para asegurarme que no se
 * ✅Test-08-sw.s
 * ✅test-07-sw.s
 * ✅test-01-ledon.s
-* test-02-ledoff-delay.s
-* /home/obijuan/Develop/Learn-System-Verilog/wiki/log/examples/29-writeback/test-03-blinky.s
-* /home/obijuan/Develop/Learn-System-Verilog/wiki/log/examples/29-writeback/test-04-stack.s
-* /home/obijuan/Develop/Learn-System-Verilog/wiki/log/examples/29-writeback/test-05-lw.s
-* /home/obijuan/Develop/Learn-System-Verilog/wiki/log/examples/29-writeback/test-06-show32-leds.s
+* ✅test-02-ledoff-delay.s
+* test-03-blinky.s
+* test-04-stack.s
+* test-05-lw.s
+* test-06-show32-leds.s
 
 
 
