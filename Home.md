@@ -3413,7 +3413,8 @@ Tenemos el bug localizado en la instrucción sw: En concreto en el módulo de ac
 
 ## En busca del bug en sw
 
-Primero vamos a ver qué ocurre en la simulación
+Primero vamos a ver qué ocurre en la simulación... y vemos que tampoco funciona. Esto son muy buenas noticias!!! Significa que de momento NO estamos en el infierno de las FPGAs!
+
 
 ## TODO
 * wishbone: Timer!
