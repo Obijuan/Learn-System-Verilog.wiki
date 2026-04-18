@@ -3745,6 +3745,10 @@ Listo! He creado los programas test-16-forwarding2, test-17-forwarding3 y test-1
 
 Funcionan todas las trap! Salvo las interrupciones del temporizador y externas, que no se han probado
 
+## Test unitarios en simulación
+
+La idea ahora es estudiar el wishbone-test para ver cómo se hacen los tests en simulación en el hades-v, y hacer que también funcionen en la síntesis
+
 ## TODO
 * wishbone: Timer!
 * wishbone: Segments!
