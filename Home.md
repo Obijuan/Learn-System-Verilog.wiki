@@ -4099,7 +4099,7 @@ Este es el resultado:
 
 ![](https://github.com/Obijuan/Learn-System-Verilog/blob/main/wiki/log/images/2026-04-19-img03-gtkterm.png)  
 
-## test-25-puts
+## test-25-puts-error
 
 Este ejemplo NO FUNCIONA. Se imprimen dos cadenas seguidas... y por la razón que sea sólo se imprime la primera... No se encienden tampoco los leds... parece que "PETA" por alguna razón que hay que investigar...
 
