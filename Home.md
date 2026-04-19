@@ -3872,6 +3872,65 @@ sys     0m0.784s
 ```
 La dirección de palabra de la uart, en el whishbone es 0x8_4000. La desplazamos dos bits a la izquierda y obtenemos la dirección de byte de la uart, que es: 0x21_0000
 
+Este es el ejemplo a probar. Envía una 'A' al arrancar y luego muestra en los leds la secuencia de éxito usada en las pruebas anteriores
+
+* **Fichero**: test-21-uart-tx.s
+```asm
+.include "so.h"
+.include "stack.h"
+.include "delay.h"
+.include "assert.h"
+
+#-- Direccion de los LEDs
+.equ LEDS, 0x200000
+
+#-- Direccion de la UART
+.equ UART, 0x210000
+
+
+.global __reset
+__reset:
+
+    #-- Inicializar la pila
+    li sp, 0x40800
+
+    #-- gp -> Direccion de los leds
+    li gp, LEDS
+
+    #-- tp -> Direccion de la UART
+    li tp, UART
+
+    #-- Envio de un byte a la UART
+    li t0, 'A'
+    sw t0, (tp)
+
+
+#------------------------------------
+#-- TESTs pasado con exito
+#------------------------------------
+
+    #-- Mostrar una secuencia
+    li a0, 0x5555AAAA  #-- Secuencia
+    li a1, _100ms      #-- Pausa
+    li a2, 20           #-- Repeticiones
+    jal play_seq
+
+    #-- Terminar con todos los leds encendidos
+    li t0, 0xFF
+    sw t0, (gp)
+
+    #-- STOP
+    halt
+
+#----- Dependencias
+.include "assert.s"
+.include "delay.s"
+.include "seq.s"
+```
+
+¡¡FUNCIONA!! Cada vez que se aprieta el botón de reset se envía el carácter 'A'.... ¡VAAAAAAMOS!!!
+
+![](https://github.com/Obijuan/Learn-System-Verilog/blob/main/wiki/log/images/2026-04-19-img01-gtkterm.png)  
 
 
 
