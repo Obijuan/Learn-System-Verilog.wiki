@@ -3840,6 +3840,8 @@ Todos los tests pasados
 
 Es el momento de meter el puerto serie wishbone, a ver si cabe... ojalá! Porque con el puerto serie ya se pueden hacer muchísimas cosas...
 
+En simulación ya está listo, aunque no se ha probado todavía. Vamos a por lo importante: la síntesis!
+
 
 ## TODO
 * wishbone: Timer!
