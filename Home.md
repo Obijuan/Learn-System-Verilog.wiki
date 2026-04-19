@@ -3836,7 +3836,9 @@ Todos los tests pasados
 - top_tb.sv:78: Verilog $finish
 ```
 
+## Puerto serie
 
+Es el momento de meter el puerto serie wishbone, a ver si cabe... ojalá! Porque con el puerto serie ya se pueden hacer muchísimas cosas...
 
 
 ## TODO
