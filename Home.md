@@ -3854,6 +3854,23 @@ Info:           ICESTORM_PLL:       0/      2     0%
 Info:            SB_WARMBOOT:       0/      1     0%
 ```
 
+Ha tardado más tiempo en el rutado, pero ¡se ha conseguido! Voy a preparlos para funcionar con icebram.... resintetizo!
+
+Se hace con estos comandos:
+
+```bash
+cp icebram.mem init.mem
+time ./build.sh
+```
+
+El primero es para meter los valores aleatorios en la memoria, y que icebram los pueda localizar. Una vez que se sintetice ya puedo inyectar los ejemplos directamente en el bitstream para hacer pruebas rápidas
+
+```
+real    3m16.985s
+user    3m19.721s
+sys     0m0.784s
+```
+
 
 
 ## TODO
