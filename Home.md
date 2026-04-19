@@ -3870,6 +3870,8 @@ real    3m16.985s
 user    3m19.721s
 sys     0m0.784s
 ```
+La dirección de palabra de la uart, en el whishbone es 0x8_4000. La desplazamos dos bits a la izquierda y obtenemos la dirección de byte de la uart, que es: 0x21_0000
+
 
 
 
