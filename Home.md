@@ -3842,6 +3842,19 @@ Es el momento de meter el puerto serie wishbone, a ver si cabe... ojalá! Porque
 
 En simulación ya está listo, aunque no se ha probado todavía. Vamos a por lo importante: la síntesis!
 
+De momento parece que la cosa va... Estos son los recursos ocupados:
+
+```
+Info: Device utilisation:
+Info:            ICESTORM_LC:    7266/   7680    94%
+Info:           ICESTORM_RAM:      32/     32   100%
+Info:                  SB_IO:      21/    256     8%
+Info:                  SB_GB:       8/      8   100%
+Info:           ICESTORM_PLL:       0/      2     0%
+Info:            SB_WARMBOOT:       0/      1     0%
+```
+
+
 
 ## TODO
 * wishbone: Timer!
