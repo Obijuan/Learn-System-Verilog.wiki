@@ -3928,7 +3928,7 @@ __reset:
 .include "seq.s"
 ```
 
-¡¡FUNCIONA!! Cada vez que se aprieta el botón de reset se envía el carácter 'A'.... ¡VAAAAAAMOS!!!
+¡¡FUNCIONA!! Cada vez que se aprieta el botón de reset se envía el carácter `A`.... ¡VAAAAAAMOS!!!
 
 ![](https://github.com/Obijuan/Learn-System-Verilog/blob/main/wiki/log/images/2026-04-19-img01-gtkterm.png)  
 
