@@ -3749,6 +3749,96 @@ Funcionan todas las trap! Salvo las interrupciones del temporizador y externas, 
 
 La idea ahora es estudiar el wishbone-test para ver cómo se hacen los tests en simulación en el hades-v, y hacer que también funcionen en la síntesis
 
+# Domingo, 19-Abril-2026
+
+## Test unitarios en simulación
+
+Ya tengo implementado en el testbench (top_tb.sv) la detección de si pasan los tests o no. Cuando se produce un error en los leds se escribe el número de test. Esto se detecta en el test bench y se muestra en rojo. Si el número que se escribe es mayor a 0x40, entonces se supone que se han pasado todos los tests ok, y se escribe un mensaje en verde
+
+Para probarlo tenemos el test-20 que falla. Hay que ejecutar esto:
+
+```bash
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/29-writeback$ ./asm.sh test-20-test.s
+
+• Ensamblando:
+/opt/riscv32i/lib/gcc/riscv32-unknown-elf/12.2.0/../../../../riscv32-unknown-elf/bin/ld: warning: test-20-test.elf has a LOAD segment with RWX permissions
+
+• Desensamblado: test-20-test.dis
+• Ejecutable binario: test-20-test.bin
+• Ejecutable verilog: test-20-test.mem
+
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/29-writeback$
+```
+
+Y ahora lo simulamos:
+
+```bash
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/29-writeback$ ./sim.sh 
+make: Entering directory '/home/obijuan/Develop/Learn-System-Verilog/wiki/log/examples/29-writeback/obj_dir'
+make: Nothing to be done for 'default'.
+make: Leaving directory '/home/obijuan/Develop/Learn-System-Verilog/wiki/log/examples/29-writeback/obj_dir'
+
+
+* Error! Falla Test  3
+- top_tb.sv:78: Verilog $finish
+
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/29-writeback$ 
+```
+
+Con el script `test-sim.sh` se pasan todos los tests
+
+```bash
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/29-writeback$ ./test-sim.sh
+─────────────────────────────────────────────────────
+➡️  Probando: test-12-assert.s
+─────────────────────────────────────────────────────
+
+• Ensamblando:
+/opt/riscv32i/lib/gcc/riscv32-unknown-elf/12.2.0/../../../../riscv32-unknown-elf/bin/ld: warning: test-12-assert.elf has a LOAD segment with RWX permissions
+
+• Desensamblado: test-12-assert.dis
+• Ejecutable binario: test-12-assert.bin
+• Ejecutable verilog: test-12-assert.mem
+
+make: Entering directory '/home/obijuan/Develop/Learn-System-Verilog/wiki/log/examples/29-writeback/obj_dir'
+make: Nothing to be done for 'default'.
+make: Leaving directory '/home/obijuan/Develop/Learn-System-Verilog/wiki/log/examples/29-writeback/obj_dir'
+
+
+Todos los tests pasados
+================================
+=========== EXITO! =============
+================================
+- top_tb.sv:78: Verilog $finish
+
+[...]
+
+─────────────────────────────────────────────────────
+➡️  Probando: test-19-trap.s
+─────────────────────────────────────────────────────
+
+• Ensamblando:
+/opt/riscv32i/lib/gcc/riscv32-unknown-elf/12.2.0/../../../../riscv32-unknown-elf/bin/ld: warning: test-19-trap.elf has a LOAD segment with RWX permissions
+
+• Desensamblado: test-19-trap.dis
+• Ejecutable binario: test-19-trap.bin
+• Ejecutable verilog: test-19-trap.mem
+
+make: Entering directory '/home/obijuan/Develop/Learn-System-Verilog/wiki/log/examples/29-writeback/obj_dir'
+make: Nothing to be done for 'default'.
+make: Leaving directory '/home/obijuan/Develop/Learn-System-Verilog/wiki/log/examples/29-writeback/obj_dir'
+
+
+Todos los tests pasados
+================================
+=========== EXITO! =============
+================================
+- top_tb.sv:78: Verilog $finish
+```
+
+
+
+
 ## TODO
 * wishbone: Timer!
 * wishbone: Segments!
