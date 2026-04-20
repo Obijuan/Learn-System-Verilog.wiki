@@ -4626,7 +4626,9 @@ Disassembly of section .text:
 
 ¡Ahora ya no se usa el gp en la primera instrucción! Lo uso yo más adelante para acceder al led, pero no lo pose automáticamente el compilador!!!
 
-Ahora probamos el programa original que NO funcionaba... y 
+Ahora probamos el programa original que NO funcionaba... y ahora SIIIII!!!! Ya salen los dos mensajes en la consola, y luego se entra en el modo eco, donde se puede escribir. Este es el resultado:
+
+![](https://github.com/Obijuan/Learn-System-Verilog/blob/main/wiki/log/images/2026-04-20-img02-vscode-serial.png)  
 
 ## TODO
 * wishbone: Timer!
