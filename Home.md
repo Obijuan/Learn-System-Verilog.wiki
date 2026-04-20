@@ -4726,6 +4726,52 @@ loop:
 .include "delay.s"
 ```
 
+## test-32-mcycle.s
+
+Vamos a probar ahora el registro mcycle. Este es el programa de pruebas:
+
+```asm
+.include "so.h"
+.include "delay.h"
+.include "leds.h"
+
+.global __reset
+__reset:
+
+    # -- Leer los ciclos iniciales en t0
+	#-- (0 ciclos)
+	csrr t0, mcycle
+    nop
+    csrr t1, mcycle
+    nop
+    csrr t2, mcycle
+
+    #-- Inicializar la pila
+    li sp, 0x40800
+
+    #-- gp -> Direccion de los leds
+    li gp, LEDS
+
+loop:
+    #-- Mostrar ciclos en los leds
+    LEDSR t0
+    DELAY1S
+
+    LEDSR t1
+    DELAY1S
+
+    LEDSR t2
+    DELAY1S
+
+    j loop
+
+    halt
+
+#-- Dependencias
+.include "delay.s"
+```
+
+El valor inicial, tras la ejecución de la primera instrucción son 5 ciclos. Claro, es lo que tarda cada una de las fases de la instrucción. Los siguientes valores son 6 y 7: un ciclo por instrucción. Esto cuadra perfectamente... transcurrida la latencia inicial (5 ciclos) el resto de instrucciones se realizan en 1 ciclo (la mayoría)
 
 
 
