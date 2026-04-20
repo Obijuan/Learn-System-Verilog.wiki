@@ -4185,7 +4185,11 @@ msg2:  .string "Test...\n"
 
 Mi sospecha es que se produce una excepción... tengo que investigarlo...
 
-## 
+# Lunes, 20-Abril-2026
+
+## test-26-wait-rx
+
+
 
 
 ## TODO
