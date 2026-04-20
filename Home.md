@@ -4469,6 +4469,39 @@ Primero vemos el tamaño del programa, por si estuviese desbordando o algo:
 ```
 De tamaño está bien. El segmento de datos tiene 16 bytes. Las cadenas ocupan 14 bytes (incluyendo los 0s...) Voy a visualizar los datos en el fichero ejecutable
 
+Los datos los puedo ver en el ejecutable:
+
+```bash
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/29-writeback$ hd test-29-stdio.bin 
+00000000  37 11 04 00 13 01 01 80  b7 01 20 00 37 02 21 00  |7......... .7.!.|
+00000010  17 05 00 00 13 05 85 0b  ef 00 c0 07 13 85 51 80  |..............Q.|
+00000020  ef 00 40 07 ef 00 40 05  23 80 a1 00 ef 00 80 02  |..@...@.#.......|
+00000030  6f f0 5f ff 83 02 32 00  93 f2 42 00 e3 8c 02 fe  |o._...2...B.....|
+00000040  67 80 00 00 83 02 22 00  93 f2 42 00 e3 8c 02 fe  |g....."...B.....|
+00000050  67 80 00 00 13 01 01 ff  23 26 11 00 23 20 a1 00  |g.......#&..# ..|
+00000060  ef f0 5f fd 03 25 01 00  23 00 a2 00 83 20 c1 00  |.._..%..#.... ..|
+00000070  13 01 01 01 67 80 00 00  13 01 01 ff 23 26 11 00  |....g.......#&..|
+00000080  ef f0 5f fc 03 05 02 00  83 20 c1 00 13 01 01 01  |.._...... ......|
+00000090  67 80 00 00 13 01 01 ff  23 26 11 00 23 20 81 00  |g.......#&..# ..|
+000000a0  13 04 05 00 03 05 04 00  63 08 05 00 ef f0 9f fa  |........c.......|
+000000b0  13 04 14 00 6f f0 1f ff  03 24 01 00 83 20 c1 00  |....o....$... ..|
+000000c0  13 01 01 01 67 80 00 00  4f 4b 21 0a 00 54 65 73  |....g...OK!..Tes|
+000000d0  74 2e 2e 2e 0a 00 00 00                           |t.......|
+000000d8
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/29-writeback$
+```
+
+Según veo en el fichero desensamblado las etiquetas se corresponden con estas direcciones:
+
+```asm
+000400c8 l       .data	00000000 msg1
+000400cd l       .data	00000000 msg2
+```
+
+La dirección de msg2 no está alineada. Eso no debería influir para nada. Pero lo voy a probar para descartarlo
+
+
+
 
 ## TODO
 * wishbone: Timer!
