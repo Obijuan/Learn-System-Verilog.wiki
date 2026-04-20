@@ -5389,7 +5389,7 @@ servicio_interrupt:
 .include "io-uart.s"
 ```
 
-¡Funciona!
+¡Funciona! Ya tengo la uart al 100%. Funciona todo! Es el momento de pasar a lo siguiente
 
 
 
