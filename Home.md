@@ -5395,6 +5395,20 @@ servicio_interrupt:
 
 Es el momento de implementar el temporizador (si cabe). La hora de la verdad...
 
+oooooooohhhhhh! No cabe :-(
+
+```
+Info: Device utilisation:
+Info:            ICESTORM_LC:    7776/   7680   101%
+Info:           ICESTORM_RAM:      32/     32   100%
+Info:                  SB_IO:      21/    256     8%
+Info:                  SB_GB:       8/      8   100%
+Info:           ICESTORM_PLL:       0/      2     0%
+Info:            SB_WARMBOOT:       0/      1     0%
+```
+
+Ocupa el 101%... así que no hay más remedio que multiplexar recursos... De momento quiero incluir el temporizador para probarlo, y comprobar que funciona ok
+
 ## TODO
 * wishbone: Timer!
 * wishbone: buttons!
