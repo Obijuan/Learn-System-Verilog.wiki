@@ -4500,7 +4500,39 @@ Según veo en el fichero desensamblado las etiquetas se corresponden con estas d
 
 La dirección de msg2 no está alineada. Eso no debería influir para nada. Pero lo voy a probar para descartarlo. ok. Probado y descartado. Se sigue produciendo el problema
 
+He reducido el programa al mínimo, y parece que NO está relacionado con la uart. Este programa falla. Debería sacar por los leds 0xFF, pero NO llega. Muere antes:
 
+```asm
+.include "so.h"
+
+#-- Direccion de los LEDs
+.equ LEDS, 0x200000
+
+.global __reset
+__reset:
+
+    #-- gp -> Direccion de los leds
+    li gp, LEDS
+
+    li t0, 1
+    sb t0, (gp) #-- Encender el led 0
+
+    #-- Obtener direccion mensaje
+    la a0, msg2
+    lb t0, (a0)  #-- PETA!
+   
+    li t0, 0xFF
+    sb t0, (gp)
+
+    halt
+
+
+.data
+msg1: .string "OK!\n"
+
+.align 4
+msg2: .string "Test...\n"
+```
 
 
 ## TODO
