@@ -4630,6 +4630,66 @@ Ahora probamos el programa original que NO funcionaba... y ahora SIIIII!!!! Ya s
 
 ![](https://github.com/Obijuan/Learn-System-Verilog/blob/main/wiki/log/images/2026-04-20-img02-vscode-serial.png)  
 
+## test-30-csr-mscratch
+
+Vamos a trabajar ahora con los CSRs. Aprovechamos para probarlos y de paso aprender bien su funcionamiento y las instrucciones utilizadas. En este primer ejemplo se escribe un valor en mscratch y luego se lee. En los registros t1 y t2 tenemos las dos lecturas conesecutvas del mscratch. La primera es 0, y la según 0xAA, que es el valor que le hemos metido. Estos valores se muestran por los leds alternativamente
+
+```asm
+.include "so.h"
+.include "delay.h"
+
+#-- Direccion de los LEDs
+.equ LEDS, 0x200000
+
+
+.global __reset
+__reset:
+
+    #-- Inicializar la pila
+    li sp, 0x40800
+
+    #-- gp -> Direccion de los leds
+    li gp, LEDS
+
+    # -- Valor a escribir en mscratch	
+	li t0, 0xAA
+	
+	#-- Ejecucion de la transaccion atomica
+	csrrw t1, mscratch, t0
+
+    #-- Ahora t1 = 0 (que es lo que tenia mscratch inicialmente)
+	
+	#-- Ahora volvemos a leer, en t2, y 
+	#-- escribimos el valor 00 usando el registro zero (x0)
+	
+	csrrw t2, mscratch, zero
+
+    #-- t2 = 0xAA
+
+    #--- Mostrar alternativamente en los leds los valores de t1 y t2
+
+loop:
+    #-- Mostrar t1 en los leds
+    sb t1, (gp)
+
+    li a0, _1s  #-- Esperar 1 segundo
+    jal delay
+
+    #-- Mostrar t2 en los leds
+    sb t2, (gp)
+    li a0, _1s  #-- Esperar 1 segundo
+    jal delay
+
+    #-- Repetir
+    j loop
+
+#-- Dependencias
+.include "delay.s"
+```
+
+
+
+
 ## TODO
 * wishbone: Timer!
 * wishbone: Segments!
