@@ -4534,6 +4534,99 @@ msg1: .string "OK!\n"
 msg2: .string "Test...\n"
 ```
 
+BUG ENCONTRADO!!!!!  wow!! Este era compliado!!!
+
+Lo que he hecho ha sido reducir el código al mínimo:
+
+```asm
+.include "so.h"
+
+#-- Direccion de los LEDs
+.equ LEDS, 0x200000
+
+.global __reset
+__reset:
+
+    la a0, msg2
+    lb t0, (a0) 
+   
+    #-- gp -> Direccion de los leds
+    li gp, LEDS
+
+    li t0, 0xFF
+    sb t0, (gp)
+
+    halt
+
+
+.data
+msg1: .string "OK!\n"
+
+.align 4
+msg2: .string "Test...\n"
+```
+
+Este código NO funciona. He mirado el código desensamblado: `test-29-stdio.dis`:
+
+```asm
+test-29-stdio.elf:     file format elf32-littleriscv
+
+SYMBOL TABLE:
+00047000 l    d  .boot	00000000 .boot
+00040018 l    d  .rodata	00000000 .rodata
+0004003c l    d  .sbss	00000000 .sbss
+00040000 l    d  .reset	00000000 .reset
+00040000 l    d  .text	00000000 .text
+00040020 l    d  .data	00000000 .data
+0004003c l    d  .sdata	00000000 .sdata
+0004003c l    d  .bss	00000000 .bss
+00047000 l    d  .reserved	00000000 .reserved
+00000000 l    d  .riscv.attributes	00000000 .riscv.attributes
+00000000 l    df *ABS*	00000000 ccwBBrhW.o
+00200000 l       *ABS*	00000000 LEDS
+00040030 l       .data	00000000 msg2
+00040020 l       .data	00000000 msg1
+00047000 g       .boot	00000000 __boot_end
+00040000 g       *ABS*	00000000 __ram_start
+00040818 g       *ABS*	00000000 __global_pointer$
+00048000 g       *ABS*	00000000 __ram_end
+00040000 g       .text	00000000 __reset
+00047000 g       .boot	00000000 __boot_start
+00040000 g       *ABS*	00000000 __boot_load
+
+
+
+Disassembly of section .text:
+
+00040000 <__reset>:
+   40000:	81818513          	addi	a0,gp,-2024 # 40030 <msg2>
+   40004:	00050283          	lb	t0,0(a0)
+   40008:	002001b7          	lui	gp,0x200
+   4000c:	0ff00293          	li	t0,255
+   40010:	00518023          	sb	t0,0(gp) # 200000 <LEDS>
+   40014:	0000006f          	j	40014 <__reset+0x14>
+```
+
+Ahí he visto la primera intrucción:  `addi a0,gp,-2024`, que **usa el registro gp!!!**. Es un registro que NO está inicializado. Le he preguntado a la IA y me ha dicho que la inicialización se hace en el ctr.s (que YO no estoy usando). Existe un modo de compilación, que se llama **relaxation** en el que se usa el registro gp como base para acceder a todas las variables. Así es más rápido. Pero como estoy a muy bajo nivel, yo NO quiero eso, sino que quiero tener el control total yo.  Para eliminar ese modo y que NO se usa el registro gp, hay que compilar con el flag  `-mno-relax`. Lo añado al script de compilación y... ¡FUNCIONA!
+
+Este es el código nuevo que se genera:
+
+```asm
+Disassembly of section .text:
+
+00040000 <__reset>:
+   40000:	00000517          	auipc	a0,0x0
+   40004:	03050513          	addi	a0,a0,48 # 40030 <msg2>
+   40008:	00050283          	lb	t0,0(a0)
+   4000c:	002001b7          	lui	gp,0x200
+   40010:	0ff00293          	li	t0,255
+   40014:	00518023          	sb	t0,0(gp) # 200000 <LEDS>
+   40018:	0000006f          	j	40018 <__reset+0x18>
+```
+
+¡Ahora ya no se usa el gp en la primera instrucción! Lo uso yo más adelante para acceder al led, pero no lo pose automáticamente el compilador!!!
+
+Ahora probamos el programa original que NO funcionaba... y 
 
 ## TODO
 * wishbone: Timer!
