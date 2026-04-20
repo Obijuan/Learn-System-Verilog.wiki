@@ -4261,6 +4261,10 @@ Este ejemplo funciona perfectamente. Se puede cómo el contador de los leds se i
 
 Ahora vamos a hacer lo mismo, pero leyendo el carácter recibido y mostrándolo en los leds.... PERO... aquí es donde empiezan los problemas........ no se muestra el carácter en los leds... están todos apagados... algo no estoy haciendo bien, o algo no funciona...
 
+He añadido un bit alternante en el bit de mayor peso del carácter recibido, para comprobar que hay actividad y que no se ha producido una excepción. Con los caracteres recibidos este bit cambia. Hay actividad, pero NO se lee el carácter recibido....
+
+Tengo que comprobar primero en simulación, a ver qué pasa...
+
 ## TODO
 * wishbone: Timer!
 * wishbone: Segments!
