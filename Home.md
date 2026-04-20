@@ -4456,6 +4456,19 @@ msg2: .string "Test...\n"
 
 En la consola se imprimie OK! y el salto de linea, pero luego ya no hace nada más. Intuyo que se produce una excepción, pero no lo tengo claro. Vamos a descubrir qué está pasando...
 
+Primero vemos el tamaño del programa, por si estuviese desbordando o algo:
+
+```bash
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/29-writeback$ ./size.sh test-29-stdio.elf 
+
+• Calculando tamaño:
+   text    data     bss     dec     hex filename
+   0xc8    0x10  0x1000    4312    10d8 test-29-stdio.elf
+
+(apio) obijuan@JANEL:~/Develop/Learn-System-Verilog/wiki/log/examples/29-writeback$
+```
+De tamaño está bien. El segmento de datos tiene 16 bytes. Las cadenas ocupan 14 bytes (incluyendo los 0s...) Voy a visualizar los datos en el fichero ejecutable
+
 
 ## TODO
 * wishbone: Timer!
