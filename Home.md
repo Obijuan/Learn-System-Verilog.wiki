@@ -4848,6 +4848,57 @@ __reset:
 .include "delay.s"
 ```
 
+## test-35-exception-led.s
+
+Este es un ejemplo de manejo de las excepciones. Se cambia el vector de interrupción y se fuerza una excepción. En su rutina de atención enviamos el valor 1 a los leds y paramos
+
+Si no se generase la excepción, se encenderían todos los leds
+
+```asm
+.include "so.h"
+.include "delay.h"
+.include "leds.h"
+
+.global __reset
+__reset:
+
+    #-- Inicializar la pila
+    li sp, 0x40800
+
+    #-- gp -> Direccion de los leds
+    li gp, LEDS
+
+   	#--- Configuracion de la rutina de atencion
+	#--- a la interrupcion
+	la t0, servicio
+	csrw mtvec, t0
+			
+	#-- Generamos una excepcion
+	#-- El programa salta a ejecutar servicio
+	lw zero, 1(zero)
+	
+    #-- Los leds NUNCA se encienden...
+	LEDSI 0xFF
+
+	halt
+	
+#------------------------------------------
+#-- Rutina de atencion a la interrupcion
+#------------------------------------------
+servicio:
+
+    #-- Encender el led0
+	li t0, 1
+    sb t0, 0(gp)
+
+    #-- Nunca terminar
+    halt
+
+#-- Dependencias
+.include "delay.s"
+```
+
+Al ejecutarlo vemos cómo se enciende el led0. Sabemos que la excepción se ha producido
 
 
 ## TODO
