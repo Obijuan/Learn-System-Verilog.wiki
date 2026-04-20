@@ -4257,6 +4257,9 @@ __reset:
 
 Este ejemplo funciona perfectamente. Se puede cómo el contador de los leds se incrementa con cada pulsación en el terminal
 
+## test-27-rx-char
+
+Ahora vamos a hacer lo mismo, pero leyendo el carácter recibido y mostrándolo en los leds
 
 ## TODO
 * wishbone: Timer!
