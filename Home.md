@@ -5391,7 +5391,9 @@ servicio_interrupt:
 
 ¡Funciona! Ya tengo la uart al 100%. Funciona todo! Es el momento de pasar a lo siguiente
 
+## Timer
 
+Es el momento de implementar el temporizador (si cabe). La hora de la verdad...
 
 ## TODO
 * wishbone: Timer!
