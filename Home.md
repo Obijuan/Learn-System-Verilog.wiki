@@ -5409,6 +5409,12 @@ Info:            SB_WARMBOOT:       0/      1     0%
 
 Ocupa el 101%... así que no hay más remedio que multiplexar recursos... De momento quiero incluir el temporizador para probarlo, y comprobar que funciona ok
 
+He quitado el temporizador, y al sintetizar algo ha fallado y no he podido cargar programas. Así que he ido para atrás en el repo y ya lo tengo en marcha. Así que el siguiente paso, dado que ya funciona todo bastante bien, es encapsular todas las fases en la cpu... La voy a meter en un directorio nuevo, y empiezo desde nuevo... Cuando lo tenga todo encapsulado y probado, vuelvo a la carga con el timer
+
+## cpu
+
+
+
 ## TODO
 * wishbone: Timer!
 * wishbone: buttons!
