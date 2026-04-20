@@ -4259,7 +4259,7 @@ Este ejemplo funciona perfectamente. Se puede cómo el contador de los leds se i
 
 ## test-27-rx-char
 
-Ahora vamos a hacer lo mismo, pero leyendo el carácter recibido y mostrándolo en los leds
+Ahora vamos a hacer lo mismo, pero leyendo el carácter recibido y mostrándolo en los leds.... PERO... aquí es donde empiezan los problemas........ no se muestra el carácter en los leds... están todos apagados... algo no estoy haciendo bien, o algo no funciona...
 
 ## TODO
 * wishbone: Timer!
