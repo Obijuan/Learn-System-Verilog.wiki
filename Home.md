@@ -5395,6 +5395,7 @@ servicio_interrupt:
 
 ## TODO
 * wishbone: Timer!
+* wishbone: buttons!
 * wishbone: Segments!
 * wishbone: VGA!
 * wishbone: test!
