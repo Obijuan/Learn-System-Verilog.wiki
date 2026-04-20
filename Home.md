@@ -4498,7 +4498,7 @@ Según veo en el fichero desensamblado las etiquetas se corresponden con estas d
 000400cd l       .data	00000000 msg2
 ```
 
-La dirección de msg2 no está alineada. Eso no debería influir para nada. Pero lo voy a probar para descartarlo
+La dirección de msg2 no está alineada. Eso no debería influir para nada. Pero lo voy a probar para descartarlo. ok. Probado y descartado. Se sigue produciendo el problema
 
 
 
