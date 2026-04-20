@@ -4265,6 +4265,8 @@ He añadido un bit alternante en el bit de mayor peso del carácter recibido, pa
 
 Tengo que comprobar primero en simulación, a ver qué pasa... En simulación tampoco funciona... esto es un alivio porque de momento NO estamos en el infierno de las FPGAs... Parece que el problema es que lo estoy leyendo todo de golpe: el registro de estatus y el carácter. Al leerlo el buffer se pone a cero de nuevo y el flag también. Voy a leer mediante bytes...
 
+Haciendo lectura de bytes sí que funciona en simulación. Se lee el carácter 0xFF y se ve en los leds... vamos a probar en la síntesis...
+
 ## TODO
 * wishbone: Timer!
 * wishbone: Segments!
