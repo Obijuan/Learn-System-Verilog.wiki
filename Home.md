@@ -5423,9 +5423,9 @@ Ya tengo la cpu lista. Estoy añadiendo programas de prueba:
 
 # Martes, 21-Abril-2026
 
-## Timmer
+## Buttons
 
-
+He añadido el wishbone de los botones, y en principio ha sintetizado ok
 
 ## TODO
 * wishbone de los botones
