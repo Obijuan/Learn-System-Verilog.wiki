@@ -5419,12 +5419,9 @@ Ya tengo la cpu lista. Estoy añadiendo programas de prueba:
 * blinky.s
 * echo.s
 * menu.s
-
-
-
+* interrupt-echo-blinky.s
 
 ## TODO
-* Pruebas int uart: blinky + eco
 * Sintetizar wishbone timer
 * Ejemplo de dos tareas!!! (dos leds parpadeantes, o led + puerto serie)
 * wishbone de los botones
