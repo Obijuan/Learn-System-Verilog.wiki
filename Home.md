@@ -5413,6 +5413,27 @@ He quitado el temporizador, y al sintetizar algo ha fallado y no he podido carga
 
 ## CPU
 
+Ya tengo la cpu lista. Estoy añadiendo programas de prueba
+
+## TODO
+* programa ledon
+* Programa blinky
+* uart-eco
+* Pruebas uart: Menu opciones: toggle led1, toggle led2, sacar el menu
+* Pruebas int uart: blinky + eco
+* Sintetizar wishbone timer
+* Ejemplo de dos tareas!!! (dos leds parpadeantes, o led + puerto serie)
+* wishbone de los botones
+* wishbone del 7 segmentos
+* wishbone de los switches
+* Bootloader!
+* Conseguir tarjeta basys-3
+* Instalar vivado
+* Poner en marcha el sistema completo en la basis-3
+* Programas de ejemplo...
+* Probar herramientas libres con la basys-3
+* Sintetizar hades-v con herramientas libres
+* Pruebas de hades-v en la ecp5 (radiona)
 
 
 ## TODO
