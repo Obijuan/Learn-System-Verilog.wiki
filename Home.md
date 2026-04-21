@@ -5533,10 +5533,9 @@ __reset:
 
 ¡¡Funciona!!
 
+El siguiente ejemplo es usar las interrupciones. El ejemplo es `timer-int.s`. Mediante interrupciones se muestra en los LEDs un contador de 6 bits, que se incrementa cada 100ms. El bucle principal muestra en los 2 LEDs de mayor peso el estado de los pulsadores SW1 y SW2. Todo concurrentemente. ¡¡Funciona!!
+
 ## TODO
-* Ejemplo de contador en los leds mediante interrupciones
-* Hacer un ejemplo con 2 tareas: una cuenta por interrupciones. La otra cuenta manualmente por el botón (Todo en los leds)
-* Sintetizar wishbone timer
 * wishbone del 7 segmentos
 * wishbone de los switches
 * Bootloader!
@@ -5550,7 +5549,6 @@ __reset:
 
 
 ## TODO
-* wishbone: Timer!
 * wishbone: Segments!
 * wishbone: switches!
 
