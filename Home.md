@@ -5479,6 +5479,9 @@ __reset:
 
 En el bucle principal lee los pulsadores y los muestra en los leds
 
+## Timer
+
+Es el momento de probar el timer. Quitamos la uart y metemos el timer en su posicion. Esta es la configuración 1: mcu1. Tenemos un timer, leds y los pulsadores (además de la ram, claro)
 
 ## TODO
 * Sintetizar wishbone timer
