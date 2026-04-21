@@ -5417,11 +5417,12 @@ Ya tengo la cpu lista. Estoy añadiendo programas de prueba:
 
 * ledon.s
 * blinky.s
+* echo.s
+
 
 
 
 ## TODO
-* uart-eco
 * Pruebas uart: Menu opciones: toggle led1, toggle led2, sacar el menu
 * Pruebas int uart: blinky + eco
 * Sintetizar wishbone timer
