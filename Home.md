@@ -5499,6 +5499,40 @@ Ahora está con el rutado... siii! Ha sintetizado! Estoy repitiendo el proceso c
 
 He hecho una primera prueba de lectura del registro de status que contiene el valor 0x53 (83): Son los ns que dura un ciclo. Lo he sintetizado y sale ese número correctamente en los leds!
 
+Este es el ejemplo que muestra en los leds el temporizador (se descartan los 18 bits de menor peso, para poder verlo en acción)
+
+```asm
+.include "so.h"
+.include "timer.h"
+
+#-- Direccion de los LEDs
+.equ LEDS, 0x200000
+
+.global __reset
+__reset:
+
+    #-- gp -> Direccion de los leds
+    li gp, LEDS
+
+    #-- Direccion basel del timer
+    li s0, TIMER
+
+ loop:
+    #-- Leer temporizador
+    lw t0, MTIME(s0)
+
+    #-- Eliminar los 18 bits de menor peso
+    srli t0, t0, 18
+
+    #-- Observar los bits del 18 al 25
+    sw t0, (gp)
+
+    #-- Repetir
+    j loop
+```
+
+¡¡Funciona!!
+
 ## TODO
 * Sintetizar wishbone timer
 * Ejemplo de dos tareas!!! (dos leds parpadeantes, o led + puerto serie)
