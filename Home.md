@@ -5497,10 +5497,7 @@ En el bucle principal lee los pulsadores y los muestra en los leds
 
 ## TODO
 * wishbone: Timer!
-* wishbone: buttons!
 * wishbone: Segments!
-* wishbone: VGA!
-* wishbone: test!
-
+* wishbone: switches!
 
 
