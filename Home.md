@@ -5483,6 +5483,20 @@ En el bucle principal lee los pulsadores y los muestra en los leds
 
 Es el momento de probar el timer. Quitamos la uart y metemos el timer en su posicion. Esta es la configuración 1: mcu1. Tenemos un timer, leds y los pulsadores (además de la ram, claro)
 
+De momento está sintetizando, y el diseño cabe!!
+
+```
+Info: Device utilisation:
+Info:            ICESTORM_LC:    7386/   7680    96%
+Info:           ICESTORM_RAM:      32/     32   100%
+Info:                  SB_IO:      21/    256     8%
+Info:                  SB_GB:       8/      8   100%
+Info:           ICESTORM_PLL:       0/      2     0%
+Info:            SB_WARMBOOT:       0/      1     0%
+```
+
+Ahora está con el rutado...
+
 ## TODO
 * Sintetizar wishbone timer
 * Ejemplo de dos tareas!!! (dos leds parpadeantes, o led + puerto serie)
