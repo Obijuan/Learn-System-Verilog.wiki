@@ -5497,7 +5497,7 @@ Info:            SB_WARMBOOT:       0/      1     0%
 
 Ahora está con el rutado... siii! Ha sintetizado! Estoy repitiendo el proceso con el contenido aleatorio de la memoria, y además aprovecho para cronometrarlo
 
-
+He hecho una primera prueba de lectura del registro de status que contiene el valor 0x53 (83): Son los ns que dura un ciclo. Lo he sintetizado y sale ese número correctamente en los leds!
 
 ## TODO
 * Sintetizar wishbone timer
