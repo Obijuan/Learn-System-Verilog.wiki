@@ -5421,6 +5421,12 @@ Ya tengo la cpu lista. Estoy añadiendo programas de prueba:
 * menu.s
 * interrupt-echo-blinky.s
 
+# Martes, 21-Abril-2026
+
+## Timmer
+
+
+
 ## TODO
 * Sintetizar wishbone timer
 * Ejemplo de dos tareas!!! (dos leds parpadeantes, o led + puerto serie)
