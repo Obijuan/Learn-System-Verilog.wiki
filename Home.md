@@ -5427,6 +5427,20 @@ Ya tengo la cpu lista. Estoy añadiendo programas de prueba:
 
 He añadido el wishbone de los botones, y en principio ha sintetizado ok
 
+```
+Info: Device utilisation:
+Info:            ICESTORM_LC:    7328/   7680    95%
+Info:           ICESTORM_RAM:      32/     32   100%
+Info:                  SB_IO:      21/    256     8%
+Info:                  SB_GB:       8/      8   100%
+Info:           ICESTORM_PLL:       0/      2     0%
+Info:            SB_WARMBOOT:       0/      1     0%
+```
+Aunque tarda mucho más en sintetizar (no lo he cronometrado)
+
+
+
+
 ## TODO
 * wishbone de los botones
 * Sintetizar wishbone timer
