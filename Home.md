@@ -5534,8 +5534,9 @@ __reset:
 ¡¡Funciona!!
 
 ## TODO
+* Ejemplo de contador en los leds mediante interrupciones
+* Hacer un ejemplo con 2 tareas: una cuenta por interrupciones. La otra cuenta manualmente por el botón (Todo en los leds)
 * Sintetizar wishbone timer
-* Ejemplo de dos tareas!!! (dos leds parpadeantes, o led + puerto serie)
 * wishbone del 7 segmentos
 * wishbone de los switches
 * Bootloader!
