@@ -5428,9 +5428,9 @@ Ya tengo la cpu lista. Estoy añadiendo programas de prueba:
 
 
 ## TODO
+* wishbone de los botones
 * Sintetizar wishbone timer
 * Ejemplo de dos tareas!!! (dos leds parpadeantes, o led + puerto serie)
-* wishbone de los botones
 * wishbone del 7 segmentos
 * wishbone de los switches
 * Bootloader!
