@@ -5413,10 +5413,12 @@ He quitado el temporizador, y al sintetizar algo ha fallado y no he podido carga
 
 ## CPU
 
-Ya tengo la cpu lista. Estoy añadiendo programas de prueba
+Ya tengo la cpu lista. Estoy añadiendo programas de prueba:
+
+* ledon.s
+
 
 ## TODO
-* programa ledon
 * Programa blinky
 * uart-eco
 * Pruebas uart: Menu opciones: toggle led1, toggle led2, sacar el menu
