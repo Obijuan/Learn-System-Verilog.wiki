@@ -5601,6 +5601,9 @@ Muestra perfectamente el número 73 en el display! moooola!!!!!
 
 ![](https://github.com/Obijuan/Learn-System-Verilog/blob/main/wiki/log/images/2026-04-22-img01-display-7-seg.png)  
 
+## Switches
+
+Voy a meter el último periférico por el wishbone: los switches
 
 ## TODO
 * wishbone de los switches
