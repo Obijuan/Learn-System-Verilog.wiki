@@ -5811,6 +5811,14 @@ __reset:
 
 Funciona perfecto!!!
 
+Este es el tiempo que ha tardado la síntesis:
+
+```
+real    2m33.336s
+user    2m34.520s
+sys     0m0.743s
+```
+
 ## TODO
 * Bootloader!
 * Conseguir tarjeta basys-3
@@ -5822,8 +5830,5 @@ Funciona perfecto!!!
 * Pruebas de hades-v en la ecp5 (radiona)
 
 
-## TODO
-* wishbone: Segments!
-* wishbone: switches!
 
 
