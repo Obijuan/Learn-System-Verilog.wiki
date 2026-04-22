@@ -5606,6 +5606,7 @@ Muestra perfectamente el número 73 en el display! moooola!!!!!
 Voy a meter el último periférico por el wishbone: los switches
 
 ## TODO
+* Programa contador en display 7 segmentos
 * wishbone de los switches
 * Bootloader!
 * Conseguir tarjeta basys-3
