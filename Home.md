@@ -5541,6 +5541,20 @@ El siguiente ejemplo es usar las interrupciones. El ejemplo es `timer-int.s`. Me
 
 Voy a poner en marcha el wishbone-segments, adaptado a controlar 2 displays de 7 segmentos
 
+La simulación ya funciona. Vamos a por la síntesis:
+
+```
+Info: Device utilisation:
+Info:            ICESTORM_LC:    7133/   7680    92%
+Info:           ICESTORM_RAM:      32/     32   100%
+Info:                  SB_IO:      21/    256     8%
+Info:                  SB_GB:       8/      8   100%
+Info:           ICESTORM_PLL:       0/      2     0%
+Info:            SB_WARMBOOT:       0/      1     0%
+```
+
+
+
 
 ## TODO
 * wishbone del 7 segmentos
