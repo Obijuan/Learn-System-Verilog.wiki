@@ -5759,11 +5759,59 @@ bcd2seg:
 
 Voy a meter el último periférico por el wishbone: los switches
 
-```
+Listo! Ya lo tengo tanto en simulación como en síntesis:
+
+```asm
+Info: Device utilisation:
+Info:            ICESTORM_LC:    7144/   7680    93%
+Info:           ICESTORM_RAM:      32/     32   100%
+Info:                  SB_IO:      21/    256     8%
+Info:                  SB_GB:       8/      8   100%
+Info:           ICESTORM_PLL:       0/      2     0%
+Info:            SB_WARMBOOT:       0/      1     0%
 ```
 
+Este es el programa de pruebas: el estado de los switches se envía a los leds
+
+* **Fichero**: switches-leds.s
+
+```asm
+.include "so.h"
+
+#-- Direccion de los LEDs
+.equ LEDS, 0x200000
+
+#-- Direccion de los switches
+.equ SWITCHES, 0x208000
+
+
+.global __reset
+__reset:
+
+    #-- gp -> Direccion de los leds
+    li gp, LEDS
+
+    #-- s0 -> Direccion de los switches
+    li s0, SWITCHES
+
+    #-- Bucle principal
+ loop:
+
+    #-- Leer los switches
+    lb t0, (s0)
+
+    #-- Enviar estado switches a los leds
+    sb t0, (gp)
+
+    #-- Repetir
+    j loop
+
+    halt
+```
+
+Funciona perfecto!!!
+
 ## TODO
-* wishbone de los switches
 * Bootloader!
 * Conseguir tarjeta basys-3
 * Instalar vivado
