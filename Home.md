@@ -5535,6 +5535,13 @@ __reset:
 
 El siguiente ejemplo es usar las interrupciones. El ejemplo es `timer-int.s`. Mediante interrupciones se muestra en los LEDs un contador de 6 bits, que se incrementa cada 100ms. El bucle principal muestra en los 2 LEDs de mayor peso el estado de los pulsadores SW1 y SW2. Todo concurrentemente. ¡¡Funciona!!
 
+# Miércoles, 22-Abril-2026
+
+## Display de 7 segmentos
+
+Voy a poner en marcha el wishbone-segments, adaptado a controlar 2 displays de 7 segmentos
+
+
 ## TODO
 * wishbone del 7 segmentos
 * wishbone de los switches
