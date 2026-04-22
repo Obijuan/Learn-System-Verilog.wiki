@@ -5759,6 +5759,9 @@ bcd2seg:
 
 Voy a meter el último periférico por el wishbone: los switches
 
+```
+```
+
 ## TODO
 * wishbone de los switches
 * Bootloader!
