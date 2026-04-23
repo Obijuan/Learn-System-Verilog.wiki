@@ -5819,7 +5819,17 @@ user    2m34.520s
 sys     0m0.743s
 ```
 
+# Jueves, 23-Abril-2026
+
+## Siguientes pasos
+
+La síntesis para la Alhambra-II (Ice40) la doy por terminada. Hay que pasar a lo siguiente. Tenía pensado meterme con el bootloade, pero en la Alhambra-II tengo muy poca memoria, y el bootloader la verdad es que no es necesario porque las 2KB de memoria se insertan muy bien en el propio bitstream (y muy rápido!), por lo que no merece la pena
+
+Ahora voy a mergear los resultdos en el repo de hades-v para que los evalúe persephone. Y continuaré en ese repo para poner en marcha la síntesis con vivado y hacer pruebas en la basys-3, dado que para la medalla de oro son las herramientas que vamos a utilizar
+
+
 ## TODO
+* Mergear los ficheros .sv del hades-v en el repo de hades-v para que los evalue persephone
 * Bootloader!
 * Conseguir tarjeta basys-3
 * Instalar vivado
